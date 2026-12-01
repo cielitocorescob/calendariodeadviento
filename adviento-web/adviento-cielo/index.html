@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adviento creativo de Cielo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="24 días de diseño, retos y regalos. Cada día se abre una puerta nueva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Courier+Prime:wght@400;700&family=Nothing+You+Could+Do&display=swap">
+<style>
+/* Her own illustrated house is the calendar: the image is the page, windows are hotspots over it */
+:root{color-scheme:dark;--night:#392318;--cream:#f3eee6;--paper:#fcf9f4;--pink:#f08fb2;--wine:#7a2e44;--ink:#141113}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--night);margin:0}
+body{color:var(--cream);font:16px/1.5 "Courier Prime",ui-monospace,monospace;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding-block:14px 36px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.count{display:flex;justify-content:center;margin:4px 0 12px}
+.count span{background:var(--pink);color:var(--ink);font-weight:700;padding:6px 14px;border-radius:999px;font-size:13px;text-align:center}
+.house{position:relative;width:100%;aspect-ratio:1080/1920;container-type:inline-size}
+.house img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.win{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:46% 46% 8px 8px/30% 30% 8px 8px;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.win:active{transform:scale(.95)}
+.win:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+.win .glass{position:absolute;inset:3% 6% 20% 6%;border-radius:inherit;pointer-events:none}
+.win.today .glass{box-shadow:0 0 0 .7cqi var(--pink),0 0 4cqi 1cqi var(--pink);background:#f08fb233;animation:glow 1.6s ease-in-out infinite}
+.win.open .glass{background:radial-gradient(closest-side,#ffd69666,#ffd69600)}
+.badge{position:absolute;right:-4%;top:-3%;width:5.4cqi;height:5.4cqi;border-radius:50%;display:grid;place-items:center;font:700 3cqi/1 system-ui;box-shadow:0 .3cqi .8cqi #0005;pointer-events:none}
+.badge svg{width:56%;height:56%}
+.locked .badge{background:var(--wine);color:var(--cream)}
+.seen .badge{background:var(--pink);color:var(--ink)}
+.hoy{position:absolute;left:50%;top:-9%;transform:translateX(-50%) rotate(-4deg);background:var(--pink);color:var(--ink);font:700 2.6cqi/1 "Courier Prime",monospace;padding:.6cqi 1.4cqi;white-space:nowrap;pointer-events:none;box-shadow:0 .3cqi .8cqi #0004}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:16px 0 0;font-size:13px;color:#e8dfd3}
+.legend i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:6px;font-style:normal;font:700 11px/1 system-ui}
+footer{text-align:center;margin-top:22px}
+.sign{font:42px/1 "Nothing You Could Do",cursive;color:var(--pink)}
+footer p{margin:6px 0 0;font-size:14px}
+footer a{color:var(--cream)}
+.sheet{position:fixed;inset:0;display:grid;align-items:end;background:#0009;z-index:9}
+.sheet[hidden]{display:none}
+.card{background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;max-height:88vh;overflow:auto;width:100%;max-width:600px;margin:0 auto;padding:22px max(22px,env(safe-area-inset-left,0px)) calc(26px + env(safe-area-inset-bottom,0px));animation:up .28s ease-out}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tag{background:var(--ink);color:var(--cream);font-weight:700;font-size:14px;padding:5px 12px}
+.close{border:0;background:#ece4da;color:var(--ink);width:44px;height:44px;border-radius:50%;font:700 20px/1 system-ui;cursor:pointer}
+.card h2{font:800 clamp(28px,7vw,38px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:14px 0 10px;color:var(--wine)}
+.card p,.card li{font-size:16px}
+.card ul,.card ol{padding-left:20px}
+.card img{display:block;width:100%;border-radius:12px;margin:10px 0;border:1px solid #e5dccf}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--wine);color:var(--cream);font:700 16px "Courier Prime",monospace;text-decoration:none;cursor:pointer;margin:6px 8px 0 0}
+.btn.alt{background:var(--pink);color:var(--ink)}
+.duo{display:grid;grid-template-columns:9fr 16fr;gap:10px;align-items:start}.duo img{margin:10px 0}
+.card img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:20;background:#141113;display:grid;place-items:center;padding:16px;cursor:zoom-out}
+.zoom[hidden]{display:none}
+.zoom img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;border-radius:10px;box-shadow:0 20px 60px #000}
+.zoom p{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#f3eee6;font-size:13px;margin:0}
+.zoom .close{position:absolute;top:14px;right:14px}
+.prompt{background:#f1e9df;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.sw div{height:56px;border-radius:10px;display:flex;align-items:end;padding:6px;font-size:12px;font-weight:700}
+.locked-msg{text-align:center;padding:18px 0 8px}
+.locked-msg .big{font:800 64px/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--wine)}
+.note{font-size:13px;color:#6b5d55;margin-top:14px}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 0 1cqi var(--pink),0 0 6cqi 2cqi var(--pink)}}
+@media (prefers-reduced-motion:reduce){.win.today .glass,.card{animation:none}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="count"><span id="count">…</span></div>
+  <div class="house" id="house">
+    <img src="casita.jpg" alt="Casita rosa con nieve: calendario de adviento con 24 ventanas numeradas">
+  </div>
+  <div class="legend">
+    <span><i style="background:#f08fb2"></i>se abre hoy</span>
+    <span><i style="background:#f08fb2;color:#141113">✓</i>ya la abriste</span>
+    <span><i style="background:#7a2e44;color:#f3eee6">🔒</i>todavía no</span>
+  </div>
+  <footer>
+    <div class="sign">Cielo</div>
+    <p>hecho con cariño, porque sí · <a href="https://www.instagram.com/corescob/">@corescob</a></p>
+  </footer>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-label="imagen en grande"><button class="close" aria-label="cerrar">×</button><img id="zimg" alt=""><p>mantén presionada la imagen para guardarla</p></div>
+<div class="sheet" id="sheet" hidden><div class="card" id="card" role="dialog" aria-modal="true" aria-labelledby="ttl"></div></div>
+
+<script>
+{
+const YEAR = 2026, TZ = 'America/Lima';
+const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+// Windows in the facade (scrambled like a real calendar); 23 is the attic, 24 the door.
+const IMG_W = 1080, IMG_H = 1920;   // window boxes measured on Cielo's illustration
+const BOX = {1:[83,610,213,790],2:[245,610,375,790],3:[400,610,530,790],4:[560,610,690,790],5:[715,610,845,790],6:[873,610,1003,790],7:[83,825,213,1005],8:[245,825,375,1005],9:[400,825,530,1005],10:[560,825,690,1005],11:[715,825,845,1005],12:[873,825,1003,1005],13:[83,1040,213,1225],14:[245,1040,375,1225],15:[400,1040,530,1225],16:[560,1040,690,1225],17:[715,1040,845,1225],18:[873,1040,1003,1225],19:[85,1340,215,1525],20:[241,1340,371,1525],21:[715,1340,845,1525],22:[870,1340,1000,1525],23:[145,1545,289,1730],24:[790,1545,934,1730]};
+// Canva template links (Compartir → Enlace de plantilla). Empty = shows "en camino".
+const TPL_MOVIL = 'https://canva.link/b6xrzs18pam3sni', TPL_WEB = 'https://canva.link/ctfoimcxokbp0a3';
+const tpl = (u, label, cls='') => u ? `<a class="btn ${cls}" href="${u}" target="_blank" rel="noopener">${label}</a>` : `<span class="btn ${cls}" style="opacity:.55;cursor:default">${label} · link en camino</span>`;
+const DAYS = {
+ 1:{t:'regalo',h:'tu fondo de pantalla con tus fotos',b:'<p>Un árbol de polaroids para tu celular y tu compu. Pon las fotos de las personas que más quieres.</p><div class="duo"><img src="dia01-fondo-movil.jpg" alt="Fondo de celular: árbol de navidad con polaroids en blanco y negro sobre rayas rosas"><img src="dia01-fondo-web.jpg" alt="Fondo de computadora: el árbol de polaroids junto a un calendario de diciembre 2026"></div><ol><li>Abre la plantilla y toca <b>Usar plantilla</b>.</li><li>Arrastra tus fotos sobre cada polaroid para reemplazarlas.</li><li>Tip: ponlas en blanco y negro (Editar → Ajustes → Saturación al mínimo) para que todas combinen.</li><li>Descárgalo en PNG y ponlo como fondo.</li></ol>'+tpl(TPL_MOVIL,'plantilla celular')+tpl(TPL_WEB,'plantilla compu','alt')},
+ 2:{t:'regalo',h:'fondo de pantalla navideño',b:'<p>Un fondo para tu celular: noche de diciembre con casitas encendidas. Guárdalo y ponlo como fondo de pantalla de bloqueo.</p><img src="dia02-fondo-de-pantalla.png" alt="Fondo de pantalla con casitas iluminadas y cielo estrellado"><a class="btn" href="dia02-fondo-de-pantalla.png" target="_blank">abrir imagen</a>'},
+ 3:{t:'IA',h:'el prompt para tus ideas navideñas',b:'<p>Cópialo en Claude o ChatGPT y cambia lo que está entre corchetes.</p><div class="prompt" id="pr3">Actúa como mi asistente creativo. Soy [tu profesión o negocio] y le hablo a [tu público]. Dame 10 ideas de contenido navideño para Instagram que sean cercanas, útiles y fáciles de producir en menos de 30 minutos. Para cada idea dime el formato (post, reel o historia) y un gancho para los primeros 3 segundos.</div><button class="btn" data-copy="pr3">copiar prompt</button>'},
+ 4:{t:'reto',h:'diseña tu estrella',b:'<p>Dibuja o diseña una estrella navideña a tu manera: en papel, Canva, Procreate o Illustrator.</p><ol><li>Elige solo 2 colores.</li><li>Dale un detalle tuyo: una textura, una cara, una palabra.</li><li>Súbela a historias y etiquétame. Comparto mis favoritas.</li></ol>'},
+ 5:{t:'tip',h:'3 errores en un flyer navideño',b:'<ol><li><b>Demasiadas tipografías.</b> Con dos basta: una para el título y otra para el texto.</li><li><b>Cero espacio.</b> Deja aire alrededor del mensaje principal; lo festivo no es llenar todo.</li><li><b>Texto ilegible sobre la foto.</b> Usa una franja de color o una zona limpia de la imagen.</li></ol><p>¿Cuál cometías tú? Cuéntamelo por mensaje.</p>'},
+ 6:{t:'descargable',h:'etiquetas para regalos',b:'<p>12 etiquetas listas para imprimir en A4, recortar y escribir.</p><img src="dia06-etiquetas-para-regalos.png" alt="Hoja A4 con 12 etiquetas navideñas en crema, rosa, vino y negro"><a class="btn" href="dia06-etiquetas-para-regalos.png" target="_blank">abrir para imprimir</a>'},
+ 7:{t:'personal',h:'mi diciembre de diseñadora y mamá',b:'<p>Hoy te cuento en mis historias cómo es un día de diciembre entre diseños, mi peque y mucho café, y lo que más aprendí este año.</p><a class="btn alt" href="https://www.instagram.com/corescob/">ver historias</a>'},
+ 8:{t:'tip',h:'3 paletas navideñas sin rojo y verde',b:'<div class="sw"><div style="background:#f3c6d3">rosa</div><div style="background:#c9a25c">dorado</div><div style="background:#fcf9f4;border:1px solid #ddd">crema</div><div style="background:#1f2a44;color:#fff">azul noche</div><div style="background:#f3eee6;border:1px solid #ddd">crema</div><div style="background:#b9a37a">arena</div><div style="background:#9bb59a">salvia</div><div style="background:#c46a4a;color:#fff">terracota</div><div style="background:#f6efe4;border:1px solid #ddd">hueso</div></div><p>Cada fila es una paleta. Úsalas en tus posts de diciembre.</p>'},
+ 9:{t:'recomendación',h:'3 tipografías gratis para fiestas',b:'<ul><li><b>Fraunces</b>: elegante para títulos.</li><li><b>Playfair Display</b>: clásica para invitaciones.</li><li><b>Caveat</b>: manuscrita para notas.</li></ul><p>Las tres están en Google Fonts y en Canva.</p>'},
+ 10:{t:'reto',h:'tu tarjeta navideña en 10 minutos',b:'<p>Pon un temporizador de 10 minutos y diseña una tarjeta con 1 tipografía y 2 colores. El límite ayuda a decidir. Compártela y etiquétame.</p>'},
+ 11:{t:'IA',h:'tu mensaje de fin de año para clientes',b:'<div class="prompt" id="pr11">Ayúdame a escribir un mensaje de fin de año para mis clientes. Soy [profesión]. Quiero que suene cálido y cercano, que agradezca su confianza, mencione [algo que logramos juntos] y no suene a plantilla. Dame 3 versiones: corta, media y larga.</div><button class="btn" data-copy="pr11">copiar prompt</button><p class="note">Revisa y ajusta siempre el texto con tu propia voz.</p>'},
+ 12:{t:'tip',h:'la foto perfecta para tu post',b:'<ul><li>Luz natural de ventana, de lado.</li><li>Fondo simple, sin desorden.</li><li>Deja espacio libre para poner texto encima.</li></ul>'},
+ 13:{t:'reto',h:'tu rincón creativo con luces',b:'<p>Fotografía tu espacio de trabajo con alguna luz navideña y compártelo. Quiero ver dónde creas.</p>'},
+ 14:{t:'tip',h:'jerarquía en una invitación',b:'<ol><li>Lo más grande: qué se celebra.</li><li>Después: fecha y hora.</li><li>Al final y más pequeño: lugar y cómo confirmar.</li></ol>'},
+ 15:{t:'IA',h:'un moodboard en 5 minutos',b:'<div class="prompt" id="pr15">Propón 3 direcciones visuales para un diseño de [tema]. Para cada una dame: paleta de 4 colores en HEX, 2 tipografías de Google Fonts, 5 palabras clave de estilo y 3 referencias de qué fotografiar o buscar.</div><button class="btn" data-copy="pr15">copiar prompt</button>'},
+ 16:{t:'personal',h:'3 hábitos para crear siendo mamá',b:'<ol><li>Bloques cortos de trabajo enfocado.</li><li>Una libreta para las ideas que llegan de noche.</li><li>Pedir ayuda sin culpa.</li></ol>'},
+ 17:{t:'reto',h:'3 metas creativas para 2027',b:'<p>Escríbelas a mano, tómale foto y guárdala. Si te animas, compártela y te leo.</p>'},
+ 18:{t:'tip',h:'un feed navideño sin perder tu marca',b:'<p>Conserva tus colores y tipografías y suma un solo elemento festivo: una estrella, luces o un sticker. Así se nota la fecha sin cambiar quién eres.</p>'},
+ 19:{t:'IA',h:'planifica tu contenido de enero',b:'<div class="prompt" id="pr19">Soy [profesión]. Ayúdame a planificar 12 publicaciones para enero, 3 por semana, mezclando contenido útil, personal y de venta. Dame título, formato y objetivo de cada una en una tabla.</div><button class="btn" data-copy="pr19">copiar prompt</button>'},
+ 20:{t:'recomendación',h:'ordena tus archivos antes de fin de año',b:'<p>Una carpeta por cliente, subcarpetas por proyecto y nombres con fecha: <b>2026-12_cliente_pieza_v1</b>. En enero me lo agradeces.</p>'},
+ 21:{t:'reto',h:'rediseña algo de enero',b:'<p>Busca un diseño tuyo de inicios de año y rehazlo hoy. Comparte el antes y el después: vas a ver cuánto creciste.</p>'},
+ 22:{t:'tip',h:'archivos listos para imprimir',b:'<ul><li>Modo de color CMYK.</li><li>300 ppp.</li><li>Sangrado de 3 mm.</li><li>Textos a 5 mm del borde de corte.</li></ul>'},
+ 23:{t:'personal',h:'gracias por estar aquí',b:'<p>Este año empecé a mostrarme y a compartir lo que hago. Gracias por cada mensaje y cada comentario. Mañana se abre la última puerta.</p>'},
+ 24:{t:'sorpresa',h:'la última puerta',b:'<p>Una sorpresa especial para cerrar el adviento. Todos los detalles están en mi post de hoy.</p><a class="btn alt" href="https://www.instagram.com/corescob/">ver el post</a>'}
+};
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+function limaToday(){
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const g = k => +p.find(x => x.type === k).value;
+  return {y:g('year'), m:g('month'), d:g('day')};
+}
+function openDay(){            // highest day unlocked (0 = none yet)
+  if (location.hash === '#vista-previa-cielo') return 24;
+  const t = limaToday();
+  if (t.y > YEAR || (t.y === YEAR && t.m === 12 && t.d >= 24)) return 24;
+  if (t.y === YEAR && t.m === 12) return t.d;
+  return 0;
+}
+let seen = [];
+try { seen = JSON.parse(localStorage.getItem('adviento-cielo') || '[]'); } catch (e) {}
+function remember(n){ if (!seen.includes(n)) seen.push(n); try { localStorage.setItem('adviento-cielo', JSON.stringify(seen)); } catch (e) {} }
+function winHTML(n){
+  const od = openDay(); const st = n > od ? 'locked' : (n === od ? 'today' : (seen.includes(n) ? 'seen' : 'open'));
+  const [x0,y0,x1,y1] = BOX[n];
+  const pos = `left:${x0/IMG_W*100}%;top:${y0/IMG_H*100}%;width:${(x1-x0)/IMG_W*100}%;height:${(y1-y0)/IMG_H*100}%`;
+  const label = n > od ? `puerta ${n}, se abre el ${n} de diciembre` : `abrir puerta ${n}`;
+  const extra = st==='locked' ? `<span class="badge">${LOCK}</span>` : st==='seen' ? '<span class="badge">✓</span>' : st==='today' ? '<span class="hoy">¡hoy!</span>' : '';
+  return `<button class="win ${st}" style="${pos}" data-n="${n}" aria-label="${label}"><span class="glass"></span>${extra}</button>`;
+}
+function render(){
+  document.querySelectorAll('#house .win').forEach(w => w.remove());
+  $('#house').insertAdjacentHTML('beforeend', Object.keys(BOX).map(n => winHTML(+n)).join(''));
+  const od = openDay(), t = limaToday();
+  let msg;
+  if (od === 0) msg = 'empieza el 1 de diciembre';
+  else if (od >= 24 && !(t.m === 12 && t.d < 24)) msg = 'las 24 puertas están abiertas';
+  else {
+    const now = new Date(), nowLima = new Date(now.toLocaleString('en-US',{timeZone:TZ}));
+    const mid = new Date(nowLima); mid.setHours(24,0,0,0);
+    const mins = Math.max(0, Math.round((mid - nowLima) / 60000));
+    msg = `hoy se abrió la puerta ${od} · la ${od+1} en ${Math.floor(mins/60)} h ${pad(mins%60)} min`;
+  }
+  $('#count').textContent = msg;
+}
+function show(n){
+  const od = openDay(), card = $('#card'), d = DAYS[n];
+  if (n > od) {
+    card.innerHTML = `<div class="top"><span class="tag">puerta ${n}</span><button class="close" aria-label="cerrar">×</button></div>
+      <div class="locked-msg"><div class="big">${n}</div><h2 id="ttl">todavía no se abre</h2><p>Esta puerta se abre el <b>${n} de diciembre</b>. Vuelve ese día por tu sorpresa.</p></div>`;
+  } else {
+    remember(n);
+    card.innerHTML = `<div class="top"><span class="tag">puerta ${n} · ${d.t}</span><button class="close" aria-label="cerrar">×</button></div><h2 id="ttl">${d.h}</h2>${d.b}`;
+  }
+  $('#sheet').hidden = false; card.querySelector('.close').focus();
+}
+function hide(){ $('#sheet').hidden = true; render(); }
+document.addEventListener('click', e => {
+  if (e.target.closest('#zoom')) { $('#zoom').hidden = true; return; }
+  const im = e.target.closest('.card img');
+  if (im) { $('#zimg').src = im.src; $('#zimg').alt = im.alt; $('#zoom').hidden = false; return; }
+  const w = e.target.closest('.win'); if (w) return show(+w.dataset.n);
+  if (e.target.closest('.close') || e.target.id === 'sheet') return hide();
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    const txt = document.getElementById(c.dataset.copy).textContent;
+    navigator.clipboard?.writeText(txt).then(() => { c.textContent = '¡copiado!'; }, () => { c.textContent = 'mantén presionado el texto para copiar'; });
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#zoom').hidden) $('#zoom').hidden = true; else if (!$('#sheet').hidden) hide(); } });
+window.addEventListener('hashchange', render);
+render(); setInterval(render, 60000);
+}
+</script>
+</body></html>
