@@ -52,6 +52,22 @@ footer a{color:var(--cream)}
 .zoom img{max-width:100%;max-height:calc(100vh - 90px);object-fit:contain;border-radius:10px;box-shadow:0 20px 60px #000}
 .zoom p{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#f3eee6;font-size:13px;margin:0}
 .zoom .close{position:absolute;top:14px;right:14px}
+
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.tpls button{border:3px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer;overflow:hidden}
+.tpls button[aria-pressed="true"]{border-color:var(--pink)}
+.tpls img{display:block;width:100%;margin:0;border:0;border-radius:6px;cursor:pointer}
+.booth{position:relative;width:min(62%,260px);margin:8px auto 4px}
+.booth canvas{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px -12px #0006;cursor:pointer;touch-action:manipulation}
+.booth .cd{position:absolute;inset:0;display:grid;place-items:center;font:800 72px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;text-shadow:0 4px 20px #0008;pointer-events:none}
+.booth .cd[hidden]{display:none}
+.booth .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.bw{display:flex;align-items:center;gap:8px;justify-content:center;font-size:15px;margin:6px 0}
+.bw input{width:20px;height:20px;accent-color:var(--wine)}
+.bmsg{font-size:14px;color:var(--wine);text-align:center;min-height:1.2em;margin:4px 0}
+.brow{display:flex;flex-wrap:wrap;justify-content:center}
+.brow .btn{margin:6px 4px 0}
+.btn:disabled{opacity:.5;cursor:default}
 .prompt{background:#f1e9df;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:15px}
 .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}
 .sw div{height:56px;border-radius:10px;display:flex;align-items:end;padding:6px;font-size:12px;font-weight:700}
@@ -95,7 +111,7 @@ const TPL_MOVIL = 'https://canva.link/b6xrzs18pam3sni', TPL_WEB = 'https://canva
 const tpl = (u, label, cls='') => u ? `<a class="btn ${cls}" href="${u}" target="_blank" rel="noopener">${label}</a>` : `<span class="btn ${cls}" style="opacity:.55;cursor:default">${label} · link en camino</span>`;
 const DAYS = {
  1:{t:'regalo',h:'tu fondo de pantalla con tus fotos',b:'<p>Un árbol de polaroids para tu celular y tu compu. Pon las fotos de las personas que más quieres.</p><div class="duo"><img src="dia01-fondo-movil.jpg" alt="Fondo de celular: árbol de navidad con polaroids en blanco y negro sobre rayas rosas"><img src="dia01-fondo-web.jpg" alt="Fondo de computadora: el árbol de polaroids junto a un calendario de diciembre 2026"></div><ol><li>Abre la plantilla y toca <b>Usar plantilla</b>.</li><li>Arrastra tus fotos sobre cada polaroid para reemplazarlas.</li><li>Tip: ponlas en blanco y negro (Editar → Ajustes → Saturación al mínimo) para que todas combinen.</li><li>Descárgalo en PNG y ponlo como fondo.</li></ol>'+tpl(TPL_MOVIL,'plantilla celular')+tpl(TPL_WEB,'plantilla compu','alt')},
- 2:{t:'regalo',h:'fondo de pantalla navideño',b:'<p>Un fondo para tu celular: noche de diciembre con casitas encendidas. Guárdalo y ponlo como fondo de pantalla de bloqueo.</p><img src="dia02-fondo-de-pantalla.png" alt="Fondo de pantalla con casitas iluminadas y cielo estrellado"><a class="btn" href="dia02-fondo-de-pantalla.png" target="_blank">abrir imagen</a>'},
+ 2:{t:'regalo',h:'tu photobooth navideño',b:'<p>Elige tu tira favorita, tómate 4 fotos o súbelas, y descárgala. Imprímela y enmárcala: es un regalo precioso.</p><div class="tpls" role="group" aria-label="elige tu tira"><button data-tpl="0" aria-pressed="true" aria-label="tira vino con estrellas"><img src="dia02-tira-1-mini.jpg" alt=""></button><button data-tpl="1" aria-pressed="false" aria-label="tira negra con rayas verdes"><img src="dia02-tira-2-mini.jpg" alt=""></button><button data-tpl="2" aria-pressed="false" aria-label="tira negra con puntitos"><img src="dia02-tira-3-mini.jpg" alt=""></button><button data-tpl="3" aria-pressed="false" aria-label="tira vino con copos de nieve"><img src="dia02-tira-4-mini.jpg" alt=""></button></div><div class="booth"><canvas id="bc" width="1200" height="3600" aria-label="tu tira de fotos; toca un recuadro para cambiar esa foto"></canvas><div class="cd" id="bcd" hidden></div><div class="flash" id="bfl"></div></div><p class="bmsg" id="bmsg">Toca un recuadro para poner una foto.</p><label class="bw"><input type="checkbox" id="bbw" checked> blanco y negro</label><div class="brow"><button class="btn" id="bcam">📸 tomarme las fotos</button><button class="btn alt" id="bup">subir fotos</button><button class="btn" id="bdl">descargar</button></div><input type="file" id="bfile" accept="image/*" multiple hidden><video id="bvid" playsinline muted hidden></video><h3 style="font:800 22px/1.2 Bricolage Grotesque,system-ui,sans-serif;color:var(--wine);margin:26px 0 4px">una idea para regalar</h3><p>Imprímela en papel fotográfico y ponla en un marco. Queda así:</p><img src="dia02-idea.jpg" alt="Tira de 4 fotos en blanco y negro de una pareja, con marco vino y estrellas, enmarcada en la pared">',init:initBooth},
  3:{t:'IA',h:'el prompt para tus ideas navideñas',b:'<p>Cópialo en Claude o ChatGPT y cambia lo que está entre corchetes.</p><div class="prompt" id="pr3">Actúa como mi asistente creativo. Soy [tu profesión o negocio] y le hablo a [tu público]. Dame 10 ideas de contenido navideño para Instagram que sean cercanas, útiles y fáciles de producir en menos de 30 minutos. Para cada idea dime el formato (post, reel o historia) y un gancho para los primeros 3 segundos.</div><button class="btn" data-copy="pr3">copiar prompt</button>'},
  4:{t:'reto',h:'diseña tu estrella',b:'<p>Dibuja o diseña una estrella navideña a tu manera: en papel, Canva, Procreate o Illustrator.</p><ol><li>Elige solo 2 colores.</li><li>Dale un detalle tuyo: una textura, una cara, una palabra.</li><li>Súbela a historias y etiquétame. Comparto mis favoritas.</li></ol>'},
  5:{t:'tip',h:'3 errores en un flyer navideño',b:'<ol><li><b>Demasiadas tipografías.</b> Con dos basta: una para el título y otra para el texto.</li><li><b>Cero espacio.</b> Deja aire alrededor del mensaje principal; lo festivo no es llenar todo.</li><li><b>Texto ilegible sobre la foto.</b> Usa una franja de color o una zona limpia de la imagen.</li></ol><p>¿Cuál cometías tú? Cuéntamelo por mensaje.</p>'},
@@ -119,6 +135,107 @@ const DAYS = {
  23:{t:'personal',h:'gracias por estar aquí',b:'<p>Este año empecé a mostrarme y a compartir lo que hago. Gracias por cada mensaje y cada comentario. Mañana se abre la última puerta.</p>'},
  24:{t:'sorpresa',h:'la última puerta',b:'<p>Una sorpresa especial para cerrar el adviento. Todos los detalles están en mi post de hoy.</p><a class="btn alt" href="https://www.instagram.com/corescob/">ver el post</a>'}
 };
+
+// ---------- puerta 2: photobooth ----------
+const TPLS = [
+ {src:'dia02-tira-1.png', slots:[[156,334,886,652],[156,1138,886,634],[156,1936,886,634],[156,2728,886,634]]},
+ {src:'dia02-tira-2.png', slots:[[252,268,696,722],[252,1060,696,722],[252,1864,696,722],[252,2658,696,722]]},
+ {src:'dia02-tira-3.png', slots:[[252,268,696,722],[252,1024,696,722],[252,1780,696,722],[252,2536,696,720]]},
+ {src:'dia02-tira-4.png', slots:[[254,270,692,718],[254,1024,692,720],[254,1780,692,718],[254,2536,692,718]]}];
+const booth = {tpl:0, photos:[null,null,null,null], target:0, stream:null, live:-1, imgs:{}};
+function stopCam(){ if (booth.stream){ booth.stream.getTracks().forEach(t=>t.stop()); booth.stream=null; } booth.live=-1; }
+function tplImg(i){ return booth.imgs[i] || (booth.imgs[i] = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = TPLS[i].src; })); }
+function cover(ctx, src, sw, sh, x, y, w, h){
+  const s = Math.max(w/sw, h/sh), dw = sw*s, dh = sh*s;
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.drawImage(src, x+(w-dw)/2, y+(h-dh)/2, dw, dh); ctx.restore();
+}
+function gray(ctx, x, y, w, h){ try {
+  const d = ctx.getImageData(x,y,w,h), p = d.data;
+  for (let i=0;i<p.length;i+=4){ const v = .299*p[i]+.587*p[i+1]+.114*p[i+2]; p[i]=p[i+1]=p[i+2]=v; }
+  ctx.putImageData(d,x,y); } catch (e) {}
+}
+async function drawBooth(){
+  const c = document.getElementById('bc'); if (!c) return; const ctx = c.getContext('2d');
+  const T = TPLS[booth.tpl], over = await tplImg(booth.tpl), bw = document.getElementById('bbw').checked;
+  ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle = '#f3eee6'; ctx.fillRect(0,0,c.width,c.height);
+  T.slots.forEach(([x,y,w,h],i) => {
+    const v = document.getElementById('bvid');
+    if (booth.live === i && v.videoWidth){
+      ctx.save(); ctx.translate(x+w, 0); ctx.scale(-1,1); cover(ctx, v, v.videoWidth, v.videoHeight, 0, y, w, h); ctx.restore();
+      if (bw) gray(ctx, x, y, w, h);
+    } else if (booth.photos[i]){
+      const p = booth.photos[i]; cover(ctx, p, p.width, p.height, x, y, w, h); if (bw) gray(ctx, x, y, w, h);
+    } else {
+      ctx.fillStyle = '#e9e1d6'; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle = '#7a2e44'; ctx.font = '700 120px Courier Prime, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('+', x+w/2, y+h/2-20); ctx.font = '700 44px Courier Prime, monospace'; ctx.fillText('foto ' + (i+1), x+w/2, y+h/2+80);
+    }
+  });
+  if (over) ctx.drawImage(over, 0, 0, c.width, c.height);
+}
+function msg(t){ const m = document.getElementById('bmsg'); if (m) m.textContent = t; }
+function loadFile(file){
+  return new Promise(res => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const cv = document.createElement('canvas'), s = Math.min(1, 1600/Math.max(im.width, im.height));
+      cv.width = Math.round(im.width*s); cv.height = Math.round(im.height*s); cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height); URL.revokeObjectURL(u); res(cv); };
+    im.onerror = () => { URL.revokeObjectURL(u); res(null); }; im.src = u; });
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function shoot(){
+  const cam = document.getElementById('bcam'), v = document.getElementById('bvid'), cd = document.getElementById('bcd');
+  try {
+    booth.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}, height:{ideal:960}}, audio:false});
+  } catch (e) {
+    msg('No pudimos abrir la cámara. Si estás en Instagram, abre el link en Safari o Chrome (menú ⋯ → abrir en el navegador), o usa "subir fotos".'); return;
+  }
+  cam.disabled = true; v.srcObject = booth.stream; await v.play().catch(()=>{});
+  let raf; const loop = () => { drawBooth(); raf = requestAnimationFrame(loop); };
+  for (let i=0;i<4;i++){
+    if (!booth.stream) break;
+    booth.live = i; msg('foto ' + (i+1) + ' de 4: ¡sonríe!'); cancelAnimationFrame(raf); loop();
+    cd.hidden = false;
+    for (const n of [3,2,1]){ cd.textContent = n; await wait(800); if (!booth.stream) break; }
+    cd.hidden = true; if (!booth.stream) break;
+    const f = document.createElement('canvas'); f.width = v.videoWidth; f.height = v.videoHeight;
+    const fx = f.getContext('2d'); fx.translate(f.width,0); fx.scale(-1,1); fx.drawImage(v,0,0);
+    booth.photos[i] = f;
+    const fl = document.getElementById('bfl'); fl.style.transition='none'; fl.style.opacity = 1; requestAnimationFrame(()=>{ fl.style.transition='opacity .35s'; fl.style.opacity = 0; });
+    await wait(500);
+  }
+  cancelAnimationFrame(raf); stopCam(); cam.disabled = false; drawBooth();
+  msg('¡Lista! Toca un recuadro si quieres cambiar una foto.');
+}
+async function download(){
+  await drawBooth(); const miss = booth.photos.filter(x => !x).length;
+  msg(miss ? `Ojo: te ${miss>1?'faltan':'falta'} ${miss} ${miss>1?'fotos':'foto'}. Puedes descargarla igual o completarla.` : '¡Lista para guardar!');
+  const c = document.getElementById('bc'), url = c.toDataURL('image/png');
+  const zi = document.getElementById('zimg'); zi.src = url; zi.alt = 'tu tira de fotos'; document.getElementById('zoom').hidden = false;
+  if (!matchMedia('(pointer:coarse)').matches){ const a = document.createElement('a'); a.href = url; a.download = 'mi-photobooth-navideño.png'; document.body.appendChild(a); a.click(); a.remove(); }
+}
+function initBooth(card){
+  drawBooth(); tplImg(0); tplImg(1); tplImg(2); tplImg(3);
+  const file = card.querySelector('#bfile');
+  card.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); booth.tpl = +b.dataset.tpl;
+    card.querySelectorAll('[data-tpl]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawBooth(); }));
+  card.querySelector('#bbw').addEventListener('change', drawBooth);
+  card.querySelector('#bc').addEventListener('click', e => {
+    e.stopPropagation(); if (booth.stream) return;
+    const c = e.currentTarget, r = c.getBoundingClientRect(), y = (e.clientY - r.top) * c.height / r.height;
+    const i = TPLS[booth.tpl].slots.findIndex(([, sy, , sh]) => y >= sy - 60 && y <= sy + sh + 60);
+    if (i >= 0){ booth.target = i; file.multiple = false; file.click(); }
+  });
+  card.querySelector('#bup').addEventListener('click', e => { e.stopPropagation(); booth.target = -1; file.multiple = true; file.click(); });
+  card.querySelector('#bcam').addEventListener('click', e => { e.stopPropagation(); shoot(); });
+  card.querySelector('#bdl').addEventListener('click', e => { e.stopPropagation(); download(); });
+  file.addEventListener('change', async () => {
+    const fs = [...file.files].slice(0,4); file.value = '';
+    if (booth.target >= 0 && fs[0]){ booth.photos[booth.target] = await loadFile(fs[0]); }
+    else { let i = 0; for (const f of fs){ while (i < 4 && booth.photos[i] && fs.length < 4) i++; if (i >= 4) break; booth.photos[i] = await loadFile(f); i++; } }
+    drawBooth(); msg('Toca un recuadro para cambiar esa foto.');
+  });
+}
+
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 function limaToday(){
@@ -167,10 +284,11 @@ function show(n){
   } else {
     remember(n);
     card.innerHTML = `<div class="top"><span class="tag">puerta ${n} · ${d.t}</span><button class="close" aria-label="cerrar">×</button></div><h2 id="ttl">${d.h}</h2>${d.b}`;
+    if (d.init) d.init(card);
   }
   $('#sheet').hidden = false; card.querySelector('.close').focus();
 }
-function hide(){ $('#sheet').hidden = true; render(); }
+function hide(){ stopCam(); $('#sheet').hidden = true; render(); }
 document.addEventListener('click', e => {
   if (e.target.closest('#zoom')) { $('#zoom').hidden = true; return; }
   const im = e.target.closest('.card img');
