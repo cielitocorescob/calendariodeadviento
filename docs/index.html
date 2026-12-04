@@ -78,6 +78,32 @@ footer a{color:var(--cream)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes glow{50%{box-shadow:0 0 0 1cqi var(--pink),0 0 6cqi 2cqi var(--pink)}}
 @media (prefers-reduced-motion:reduce){.win.today .glass,.card{animation:none}}
+.gk{margin-top:8px}
+.gk-stage{position:sticky;top:0;z-index:3;background:var(--paper);padding:6px 0 8px}
+.gk-stage canvas{display:block;width:min(100%,44vh);height:auto;aspect-ratio:1;margin:0 auto;border-radius:18px;box-shadow:0 12px 30px -16px #0008;touch-action:manipulation;background:#f6e5e1}
+.gk-stage.drag canvas{touch-action:none;cursor:grab}
+.gk-adj{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:8px}
+.gk-adj[hidden]{display:none}
+.gk-adj button{width:42px;height:42px;border-radius:50%;border:0;background:#ece4da;color:var(--ink);font:700 18px/1 system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gk-adj small{flex-basis:100%;text-align:center;font-size:12px;color:#6b5d55}
+.gk-tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gk-tabs::-webkit-scrollbar{display:none}
+.gk-tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--wine);background:none;color:var(--wine);font:700 14px "Courier Prime",monospace;cursor:pointer}
+.gk-tabs button[aria-selected="true"]{background:var(--wine);color:var(--cream)}
+.gk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gk-grid.fondo{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gk-it{aspect-ratio:1;border:3px solid transparent;border-radius:14px;background:#f1e9df;padding:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.gk-it:active{transform:scale(.94)}
+.gk-it.bgt{aspect-ratio:9/16;padding:0;overflow:hidden}
+.gk-it[aria-pressed="true"]{border-color:var(--pink);background:#fbe3ec}
+.card .gk-it img{display:block;width:100%;height:100%;object-fit:contain;margin:0;border:0;border-radius:8px;pointer-events:none}
+.card .gk-it.bgt img{object-fit:cover;border-radius:10px}
+.gk-it.none span{display:grid;place-items:center;height:100%;font:700 13px/1.15 "Courier Prime",monospace;color:#6b5d55;text-align:center}
+.gk-it.cf{opacity:.45}
+.gk-msg{font-size:14px;color:var(--wine);text-align:center;min-height:1.3em;margin:10px 0 0}
+.gk-out h3{font:800 24px/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--wine);margin:22px 0 4px;text-align:center}
+.card .gk-out img{width:min(72%,300px);margin:12px auto;border-radius:14px}
+.gk-note{font-size:14px;text-align:center}
 </style>
 </head><body>
 
@@ -114,7 +140,7 @@ const DAYS = {
  1:{t:'regalo',h:'tu fondo de pantalla con tus fotos',b:'<p>Un árbol de polaroids para tu celular y tu compu. Pon las fotos de las personas que más quieres.</p><div class="duo"><img src="dia01-fondo-movil.jpg" alt="Fondo de celular: árbol de navidad con polaroids en blanco y negro sobre rayas rosas"><img src="dia01-fondo-web.jpg" alt="Fondo de computadora: el árbol de polaroids junto a un calendario de diciembre 2026"></div><ol><li>Abre la plantilla y toca <b>Usar plantilla</b>.</li><li>Arrastra tus fotos sobre cada polaroid para reemplazarlas.</li><li>Tip: ponlas en blanco y negro (Editar → Ajustes → Saturación al mínimo) para que todas combinen.</li><li>Descárgalo en PNG y ponlo como fondo.</li></ol>'+tpl(TPL_MOVIL,'plantilla celular')+tpl(TPL_WEB,'plantilla compu','alt')},
  2:{t:'regalo',h:'tu photobooth navideño',b:'<p>Elige tu tira favorita, tómate 4 fotos o súbelas, y descárgala. Imprímela y enmárcala: es un regalo precioso.</p><div class="tpls" role="group" aria-label="elige tu tira"><button data-tpl="0" aria-pressed="true" aria-label="tira vino con estrellas"><img src="dia02-tira-1-mini.jpg" alt=""></button><button data-tpl="1" aria-pressed="false" aria-label="tira negra con rayas verdes"><img src="dia02-tira-2-mini.jpg" alt=""></button><button data-tpl="2" aria-pressed="false" aria-label="tira negra con puntitos"><img src="dia02-tira-3-mini.jpg" alt=""></button><button data-tpl="3" aria-pressed="false" aria-label="tira vino con copos de nieve"><img src="dia02-tira-4-mini.jpg" alt=""></button></div><div class="booth"><canvas id="bc" width="1200" height="3600" aria-label="tu tira de fotos; toca un recuadro para cambiar esa foto"></canvas><div class="cd" id="bcd" hidden></div><div class="flash" id="bfl"></div></div><p class="bmsg" id="bmsg">Toca un recuadro para poner una foto.</p><label class="bw"><input type="checkbox" id="bbw" checked> blanco y negro</label><div class="brow"><button class="btn" id="bcam">📸 tomarme las fotos</button><button class="btn alt" id="bup">subir fotos</button><button class="btn" id="bdl">descargar</button></div><input type="file" id="bfile" accept="image/*" multiple hidden><video id="bvid" playsinline muted hidden></video><h3 style="font:800 22px/1.2 Bricolage Grotesque,system-ui,sans-serif;color:var(--wine);margin:26px 0 4px">una idea para regalar</h3><p>Imprímela en papel fotográfico y ponla en un marco. Queda así:</p><img src="dia02-idea.jpg" alt="Tira de 4 fotos en blanco y negro de una pareja, con marco vino y estrellas, enmarcada en la pared">',init:initBooth},
  3:{t:'IA',h:'dale un toque navideño a tu versión digital 🎅🏻🎀',b:'<p>El regalito de hoy es un prompt para crear tus propios stickers navideños personalizados con inteligencia artificial.</p><p>Solo necesitas una foto tuya, copiar el prompt y dejar volar tu creatividad. Puedes cambiar los colores, probar diferentes expresiones y crear tu propia colección para decorar tus reels, historias, intros de Vlogmas o cualquier proyecto creativo.</p><p>¡Personalízalo a tu estilo y diviértete creando!</p><div class="ref"><figure><img src="dia03-foto.jpg" alt="Foto de referencia: mujer sonriente de cabello largo oscuro con polo a rayas"><figcaption>tu foto</figcaption></figure><figure><img class="st" src="dia03-sticker.png" alt="Resultado: la misma mujer como sticker navideño con gorro rojo de Navidad y cuello alto crema"><figcaption>tu sticker</figcaption></figure></div><p>Pruébalo en tu inteligencia artificial favorita (yo usé <b>ChatGPT</b>): sube tu foto, pega el prompt y listo.</p><button class="btn" data-copy="pr3">copiar prompt</button><div class="prompt" id="pr3">Utiliza mi fotografía adjunta como referencia principal para crear un retrato fotográfico navideño personalizado, estilo sticker digital, con una estética vintage, delicada y divertida.\n\nIdentidad y apariencia:\n• Mantén fielmente mis rasgos faciales, proporciones, tono de piel, color de ojos, cejas, labios y características distintivas.\n• Conserva mi color, largo, textura y estilo de cabello.\n• Respeta mi identidad visual sin idealizar, rejuvenecer ni modificar mi rostro.\n• Adapta el resultado a las características naturales de la persona de la fotografía.\n\nEstilismo navideño:\n• Añade un gorro de Navidad de terciopelo rojo con borde blanco afelpado y pompón.\n• Incorpora un cuello alto de tejido color crema, sencillo y sin adornos.\n• Integra el gorro de manera natural y realista, respetando las proporciones de mi cabeza.\n\nExpresión facial:\nUna sonrisa natural y sutil, mirando hacia la cámara.\n\nComposición y acabado:\n• Encuadre únicamente de cabeza y cuello, sin mostrar los hombros ni el torso.\n• Conserva la silueta natural del cabello.\n• Iluminación suave de estudio fotográfico.\n• Texturas realistas, detalles definidos y acabado profesional.\n• Estética de collage fotográfico navideño con un toque vintage.\n• Fondo completamente transparente, formato PNG.\n• Sin lazos, contornos blancos, textos, marcas de agua, manos ni elementos decorativos adicionales.\n• Formato cuadrado 1:1, en alta resolución, con suficiente margen para no recortar el gorro ni el cabello.\n\nEl resultado debe parecer una versión navideña de mi propia fotografía, no una persona diferente ni una ilustración de mi rostro. Prioriza la fidelidad facial por encima de cualquier tratamiento estético.</div><button class="btn" data-copy="pr3">copiar prompt</button><p class="note">De una creativa para otra, con mucho cariño. ♡</p>'},
- 4:{t:'reto',h:'diseña tu estrella',b:'<p>Dibuja o diseña una estrella navideña a tu manera: en papel, Canva, Procreate o Illustrator.</p><ol><li>Elige solo 2 colores.</li><li>Dale un detalle tuyo: una textura, una cara, una palabra.</li><li>Súbela a historias y etiquétame. Comparto mis favoritas.</li></ol>'},
+ 4:{t:'juego',h:'ponte creativa: viste tu galletita',b:'<p>Hoy toca un ratito para ti. Personaliza tu galletita, combina outfits y accesorios y diviértete creando a tu manera. Descarga tu historia, compártela y etiquétame. ¡Quiero conocer tu versión!</p><div class="gk"><div class="gk-stage"><canvas id="gkc" width="1080" height="1080" aria-label="tu galletita; en gorros, cuello, mano y decoración puedes arrastrar la pieza para moverla"></canvas><div class="gk-adj" id="gkadj" hidden><button data-nudge="l" aria-label="mover a la izquierda">←</button><button data-nudge="u" aria-label="mover arriba">↑</button><button data-nudge="d" aria-label="mover abajo">↓</button><button data-nudge="r" aria-label="mover a la derecha">→</button><button data-nudge="m" aria-label="más pequeño">−</button><button data-nudge="p" aria-label="más grande">+</button><button data-nudge="z" aria-label="volver a su lugar">↺</button><small>ajusta la pieza o arrástrala sobre la galletita</small></div></div><div class="gk-tabs" role="tablist" aria-label="categorías"></div><div class="gk-grid" id="gkgrid"></div><p class="gk-msg" id="gkmsg" aria-live="polite"></p><div class="brow"><button class="btn alt" id="gksurp">✨ sorpréndeme</button><button class="btn alt" id="gkreset">reiniciar</button><button class="btn" id="gkready">¡Mi galletita está lista!</button></div><div class="gk-out" id="gkout" hidden></div></div>',init:initCookie},
  5:{t:'tip',h:'3 errores en un flyer navideño',b:'<ol><li><b>Demasiadas tipografías.</b> Con dos basta: una para el título y otra para el texto.</li><li><b>Cero espacio.</b> Deja aire alrededor del mensaje principal; lo festivo no es llenar todo.</li><li><b>Texto ilegible sobre la foto.</b> Usa una franja de color o una zona limpia de la imagen.</li></ol><p>¿Cuál cometías tú? Cuéntamelo por mensaje.</p>'},
  6:{t:'descargable',h:'etiquetas para regalos',b:'<p>12 etiquetas listas para imprimir en A4, recortar y escribir.</p><img src="dia06-etiquetas-para-regalos.png" alt="Hoja A4 con 12 etiquetas navideñas en crema, rosa, vino y negro"><a class="btn" href="dia06-etiquetas-para-regalos.png" target="_blank">abrir para imprimir</a>'},
  7:{t:'personal',h:'mi diciembre de diseñadora y mamá',b:'<p>Hoy te cuento en mis historias cómo es un día de diciembre entre diseños, mi peque y mucho café, y lo que más aprendí este año.</p><a class="btn alt" href="https://www.instagram.com/corescob/">ver historias</a>'},
@@ -235,6 +261,173 @@ function initBooth(card){
     else { let i = 0; for (const f of fs){ while (i < 4 && booth.photos[i] && fs.length < 4) i++; if (i >= 4) break; booth.photos[i] = await loadFile(f); i++; } }
     drawBooth(); msg('Toca un recuadro para cambiar esa foto.');
   });
+}
+
+// ---------- puerta 4: viste tu galletita (kit de Cielo, capas 1024 x 1024 con posición incorporada) ----------
+const IG_USER = 'corescob';                                   // usuario real de Instagram (cámbialo aquí si hace falta)
+const CAL_URL = 'https://cielitocorescob.github.io/calendariodeadviento/';
+const GK_DIR = 'dia04/', GK_PLAIN = '#f6e5e1';
+const GK = {"base":{"clasica":["galletita",[186,125,838,895]]},"cara":{"sonrisa":["sonrisa",[343,309,681,435]],"feliz":["feliz",[343,308,681,436]],"guino":["guiño",[343,303,681,441]],"risa":["risa",[343,311,681,433]],"pestanas":["pestañas",[343,303,681,440]],"sorpresa":["sorpresa",[343,308,681,436]]},"ropa":{"vestido_rosa":["vestido rosa",[226,407,798,872]],"vestido_crema":["vestido crema",[227,407,796,872]],"santa":["traje de Santa",[230,407,794,872]],"duende":["traje de duende",[238,407,785,872]],"tirantes":["pantalón con tirantes",[256,407,768,872]],"sueter":["suéter navideño",[205,423,819,855]]},"cabeza":{"santa_rojo":["gorro de Santa rojo",[300,51,725,306]],"santa_rosa":["gorro de Santa rosa",[310,49,715,309]],"tejido_verde":["gorro tejido verde",[351,65,672,305]],"lazo_rosa":["lazo rosa",[552,122,787,290]],"lazo_rojo":["lazo rojo",[552,131,787,282]],"acebo":["ramita de acebo",[580,143,745,266]]},"cuello":{"bufanda_rosa":["bufanda rosa y verde",[320,397,705,625]],"bufanda_roja":["bufanda roja",[320,393,705,629]],"cuello_encaje":["cuello de encaje",[320,398,705,625]],"cuello_rojo":["cuello rojo",[320,410,705,613]]},"mano":{"regalo":["regalo",[675,442,900,648]],"caramelo":["bastón de caramelo",[706,420,869,670]],"taza":["taza de chocolate",[675,440,900,650]],"estrella":["galleta de estrella",[675,448,900,642]],"corazon":["galleta de corazón",[675,445,900,645]],"ramita":["ramita con lazo",[675,449,900,640]]},"decoracion":{"ondas":["ondas de glaseado",[370,579,654,636]],"ondas_rojas":["ondas rojas",[370,573,654,641]],"corazones":["corazones",[370,565,654,649]],"caramelos":["caramelos",[370,564,654,650]],"botones":["botones",[382,550,641,665]],"chispas":["chispas",[380,550,644,665]],"estrellas":["estrellitas",[370,563,654,652]]},"glaseado":{"crema":["glaseado de crema",[317,130,708,370]],"chispas":["glaseado con chispas",[312,130,713,370]]},"fondo":{"rosa":["rosa"],"cuadros":["cuadros"],"estrellas":["estrellas"],"rayas":["rayas"]}};
+const GK_ORDER = ["base", "glaseado", "cara", "ropa", "decoracion", "cuello", "cabeza", "mano"];
+const GK_TABS = [['fondo','fondo'],['cara','carita'],['glaseado','glaseado'],['ropa','ropa'],['cuello','cuello'],['cabeza','cabeza'],['mano','en la mano'],['decoracion','decoración']];
+const GK_ADJ = ['cabeza','cuello','mano','decoracion'];                       // accesorios que se pueden mover y escalar
+const GK_COLLAR = ['cuello_encaje','cuello_rojo'], GK_COLLARED = ['vestido_rosa','vestido_crema','santa','duende','sueter'];
+const GK_DEF = () => ({fondo:'rosa', base:'clasica', cara:'sonrisa', glaseado:null, ropa:null, decoracion:null, cuello:null, cabeza:null, mano:null});
+const gk = {sel:GK_DEF(), adj:{}, tab:'cara', imgs:{}, url:null, file:null};
+try {
+  const s = JSON.parse(localStorage.getItem('adviento-galletita') || 'null');
+  if (s && s.sel) {
+    for (const c in gk.sel) if (c !== 'base' && (s.sel[c] === null || (GK[c] && GK[c][s.sel[c]]))) gk.sel[c] = s.sel[c];
+    for (const c of GK_ADJ) if (s.adj && s.adj[c]) gk.adj[c] = s.adj[c];
+    if (GK_TABS.some(t => t[0] === s.tab)) gk.tab = s.tab;
+  }
+} catch (e) {}
+function gkSave(){ try { localStorage.setItem('adviento-galletita', JSON.stringify({sel:gk.sel, adj:gk.adj, tab:gk.tab})); } catch (e) {} }
+function gkConflict(c, id, s){            // [categoría que sale, mensaje] si dos piezas se tapan entre sí
+  if (!id) return null;
+  if (c === 'cuello' && GK_COLLAR.includes(id) && GK_COLLARED.includes(s.ropa)) return ['ropa', 'Quité la ropa porque ya traía su propio cuello y se tapaban.'];
+  if (c === 'ropa' && GK_COLLARED.includes(id) && GK_COLLAR.includes(s.cuello)) return ['cuello', 'Quité el cuello porque esta ropa ya trae el suyo.'];
+  if (c === 'decoracion' && s.ropa) return ['ropa', 'Quité la ropa para que se vea la decoración de glaseado.'];
+  if (c === 'ropa' && s.decoracion) return ['decoracion', 'Quité la decoración para que no quede encima de la ropa.'];
+  return null;
+}
+const gkSrc = (c, id) => GK_DIR + c + '_' + id + '.png';
+function gkImg(src){ return gk.imgs[src] || (gk.imgs[src] = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; })); }
+async function gkLayers(){
+  const L = GK_ORDER.filter(c => gk.sel[c]).map(c => ({c, id:gk.sel[c]}));
+  const ims = await Promise.all(L.map(l => gkImg(gkSrc(l.c, l.id)))); L.forEach((l, i) => l.im = ims[i]);
+  return {L, bg: gk.sel.fondo ? await gkImg(GK_DIR + 'fondo_' + gk.sel.fondo + '.png') : null};
+}
+function gkPaint(ctx, L, ox, oy, S){       // todas las capas con el mismo tamaño y origen; ajustes alrededor del centro de cada pieza
+  const k = S / 1024;
+  for (const l of L) {
+    if (!l.im) continue;
+    const a = gk.adj[l.c], b = GK[l.c][l.id][1];
+    if (!a || !b) { ctx.drawImage(l.im, ox, oy, S, S); continue; }
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    ctx.save(); ctx.translate(ox + (cx + a.x) * k, oy + (cy + a.y) * k); ctx.scale(a.s, a.s);
+    ctx.drawImage(l.im, -cx * k, -cy * k, S, S); ctx.restore();
+  }
+}
+let gkTok = 0;
+async function gkDraw(){
+  const c = document.getElementById('gkc'); if (!c) return;
+  const my = ++gkTok, {L, bg} = await gkLayers(); if (my !== gkTok) return;
+  const ctx = c.getContext('2d');
+  if (bg) ctx.drawImage(bg, 0, 420, 1080, 1080, 0, 0, 1080, 1080); else { ctx.fillStyle = GK_PLAIN; ctx.fillRect(0, 0, 1080, 1080); }
+  gkPaint(ctx, L, 100, 100, 880);           // mismo encuadre que la historia (y 420–1500)
+}
+function gkMsg(t){ const m = document.getElementById('gkmsg'); if (m) m.textContent = t; }
+function gkRefresh(){
+  const card = document.getElementById('card'); if (!card.querySelector('#gkc')) return;
+  const t = gk.tab, items = Object.keys(GK[t]);
+  card.querySelectorAll('.gk-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  const grid = card.querySelector('#gkgrid'); grid.className = 'gk-grid' + (t === 'fondo' ? ' fondo' : '');
+  const label = GK_TABS.find(x => x[0] === t)[1];
+  grid.innerHTML = `<button class="gk-it none${t === 'fondo' ? ' bgt' : ''}" data-c="${t}" data-id="" aria-pressed="${!gk.sel[t]}" aria-label="sin ${label}"><span>sin<br>${t === 'fondo' ? 'fondo' : label}</span></button>` +
+    items.map(id => `<button class="gk-it${t === 'fondo' ? ' bgt' : ''}${gkConflict(t, id, gk.sel) ? ' cf' : ''}" data-c="${t}" data-id="${id}" aria-pressed="${gk.sel[t] === id}" aria-label="${GK[t][id][0]}"><img src="${GK_DIR}mini/${t}_${id}.${t === 'fondo' ? 'jpg' : 'png'}" alt=""></button>`).join('');
+  const can = GK_ADJ.includes(t) && gk.sel[t];
+  card.querySelector('#gkadj').hidden = !can; card.querySelector('.gk-stage').classList.toggle('drag', !!can);
+}
+function gkPick(c, id){
+  id = id || null; if (gk.sel[c] === id) return;
+  const cf = gkConflict(c, id, gk.sel);
+  if (cf) { gk.sel[cf[0]] = null; delete gk.adj[cf[0]]; gkMsg(cf[1]); } else gkMsg('');
+  gk.sel[c] = id; delete gk.adj[c]; gkSave(); gkDraw(); gkRefresh();
+}
+function gkNudge(op){
+  const c = gk.tab; if (!GK_ADJ.includes(c) || !gk.sel[c]) return;
+  const a = gk.adj[c] || (gk.adj[c] = {x:0, y:0, s:1}), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  if (op === 'l') a.x -= 10; if (op === 'r') a.x += 10; if (op === 'u') a.y -= 10; if (op === 'd') a.y += 10;
+  if (op === 'm') a.s -= .05; if (op === 'p') a.s += .05;
+  if (op === 'z') delete gk.adj[c]; else { a.x = cl(a.x, -180, 180); a.y = cl(a.y, -180, 180); a.s = Math.round(cl(a.s, .6, 1.5) * 100) / 100; }
+  gkSave(); gkDraw();
+}
+function gkSurprise(){
+  const r = a => a[Math.floor(Math.random() * a.length)], ids = c => Object.keys(GK[c]), maybe = p => Math.random() < p;
+  const s = {fondo:r(ids('fondo')), base:'clasica', cara:r(ids('cara'))};
+  s.glaseado = maybe(.45) ? r(ids('glaseado')) : null;
+  s.ropa = maybe(.75) ? r(ids('ropa')) : null;
+  s.decoracion = s.ropa ? null : r(ids('decoracion'));
+  s.cuello = maybe(.45) ? r(ids('cuello').filter(id => !gkConflict('cuello', id, s))) : null;
+  s.cabeza = maybe(.85) ? r(ids('cabeza')) : null;
+  s.mano = maybe(.75) ? r(ids('mano')) : null;
+  gk.sel = s; gk.adj = {}; gkMsg('¡Sorpresa! Cambia lo que quieras.'); gkSave(); gkDraw(); gkRefresh();
+}
+function gkFit(ctx, txt, font, size, max){ do { ctx.font = font.replace('#', size); if (ctx.measureText(txt).width <= max) break; size -= 2; } while (size > 12); }
+function gkPanel(ctx, x, y, w, h){
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 44) : ctx.rect(x, y, w, h);
+  ctx.fillStyle = 'rgba(252,249,244,.93)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#c9788f'; ctx.stroke(); ctx.restore();
+}
+async function gkStory(){
+  try { await Promise.all(['800 100px "Bricolage Grotesque"', '700 40px "Courier Prime"', '400 30px "Courier Prime"'].map(f => document.fonts.load(f))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const ctx = c.getContext('2d');
+  const {L, bg} = await gkLayers();
+  if (bg) ctx.drawImage(bg, 0, 0, 1080, 1920); else { ctx.fillStyle = GK_PLAIN; ctx.fillRect(0, 0, 1080, 1920); }
+  gkPaint(ctx, L, 100, 520, 880);
+  // textos dentro de márgenes seguros: 120 px a los lados, 250 px arriba y abajo
+  const W = '#7a2e44', M = 840; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  gkPanel(ctx, 96, 236, 888, 290);
+  ctx.fillStyle = W; gkFit(ctx, 'CALENDARIO DE ADVIENTO', '700 #px "Courier Prime", monospace', 32, M); ctx.fillText('CALENDARIO DE ADVIENTO', 540, 300);
+  gkFit(ctx, 'Mi galletita', '800 #px "Bricolage Grotesque", sans-serif', 112, M); ctx.fillText('Mi galletita', 540, 400);
+  ctx.fillText('navideña', 540, 496);
+  gkPanel(ctx, 96, 1352, 888, 330);
+  ctx.fillStyle = '#141113'; gkFit(ctx, 'Día 04 · Ponte creativa', '700 #px "Courier Prime", monospace', 42, M); ctx.fillText('Día 04 · Ponte creativa', 540, 1418);
+  ctx.fillStyle = W; gkFit(ctx, 'Crea la tuya', '800 #px "Bricolage Grotesque", sans-serif', 84, M); ctx.fillText('Crea la tuya', 540, 1508);
+  const u = CAL_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  ctx.fillStyle = '#141113'; gkFit(ctx, u, '400 #px "Courier Prime", monospace', 31, M); ctx.fillText(u, 540, 1574);
+  ctx.fillStyle = W; gkFit(ctx, '@' + IG_USER, '700 #px "Courier Prime", monospace', 42, M); ctx.fillText('@' + IG_USER, 540, 1640);
+  return c;
+}
+async function gkReady(btn){
+  btn.disabled = true; gkMsg('Preparando tu historia…');
+  let blob = null;
+  try { const c = await gkStory(); blob = await new Promise(r => c.toBlob(r, 'image/png')); } catch (e) {}
+  btn.disabled = false;
+  if (!blob) { gkMsg('No se pudo crear la imagen. Inténtalo de nuevo.'); return; }
+  if (gk.url) URL.revokeObjectURL(gk.url);
+  gk.url = URL.createObjectURL(blob);
+  try { gk.file = new File([blob], 'mi-galletita-navidena.png', {type:'image/png'}); } catch (e) { gk.file = null; }
+  const canShare = !!(gk.file && navigator.canShare && navigator.canShare({files:[gk.file]}));
+  const out = document.getElementById('gkout'); out.hidden = false;
+  out.innerHTML = `<h3>¡tu galletita está lista!</h3><img src="${gk.url}" alt="Tu historia: tu galletita navideña con el texto Crea la tuya y @${IG_USER}">
+    <div class="brow">${canShare ? '<button class="btn" id="gkshare">compartir</button>' : ''}<a class="btn${canShare ? ' alt' : ''}" id="gkdl" href="${gk.url}" download="mi-galletita-navidena.png">descargar</a></div>
+    <p class="gk-note">Súbela a tus historias y etiquétame <b>@${IG_USER}</b>. ${canShare ? '' : 'Si no se descarga, mantén presionada la imagen para guardarla. '}Si estás dentro de Instagram y no funciona, abre el link en Safari o Chrome (menú ⋯ → abrir en el navegador).</p>`;
+  gkMsg(''); out.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function initCookie(card){
+  card.querySelector('.gk-tabs').innerHTML = GK_TABS.map(([c, l]) => `<button role="tab" data-tab="${c}" aria-selected="false">${l}</button>`).join('');
+  const cv = card.querySelector('#gkc'), ctx = cv.getContext('2d');
+  ctx.fillStyle = GK_PLAIN; ctx.fillRect(0, 0, 1080, 1080); ctx.fillStyle = '#7a2e44'; ctx.font = '700 48px "Courier Prime", monospace'; ctx.textAlign = 'center'; ctx.fillText('horneando…', 540, 560);
+  gkRefresh(); gkDraw();
+  card.querySelector('.gk').addEventListener('click', e => {
+    const tb = e.target.closest('[data-tab]'), it = e.target.closest('.gk-it'), nd = e.target.closest('[data-nudge]');
+    if (tb) { gk.tab = tb.dataset.tab; gkSave(); gkRefresh(); gkMsg(''); tb.scrollIntoView({block:'nearest', inline:'nearest'}); return; }
+    if (it) return gkPick(it.dataset.c, it.dataset.id);
+    if (nd) return gkNudge(nd.dataset.nudge);
+    if (e.target.closest('#gksurp')) return gkSurprise();
+    if (e.target.closest('#gkreset')) { gk.sel = GK_DEF(); gk.adj = {}; gkMsg('Empezamos de nuevo.'); gkSave(); gkDraw(); gkRefresh(); return; }
+    if (e.target.closest('#gkready')) return gkReady(e.target.closest('#gkready'));
+    if (e.target.closest('#gkshare')) {
+      navigator.share({files:[gk.file], title:'Mi galletita navideña'}).catch(err => { if (err && err.name !== 'AbortError') gkMsg('No se pudo compartir. Usa "descargar" o mantén presionada la imagen.'); });
+    }
+  });
+  // arrastrar el accesorio de la pestaña actual directamente sobre la galletita
+  let drag = null;
+  cv.addEventListener('pointerdown', e => {
+    const c = gk.tab; if (!GK_ADJ.includes(c) || !gk.sel[c]) return;
+    const a = gk.adj[c] || (gk.adj[c] = {x:0, y:0, s:1});
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, ax:a.x, ay:a.y, k:(1080 / cv.getBoundingClientRect().width) * (1024 / 880)};
+    cv.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const a = gk.adj[gk.tab]; if (!a) return;
+    a.x = Math.max(-180, Math.min(180, drag.ax + (e.clientX - drag.x) * drag.k)); a.y = Math.max(-180, Math.min(180, drag.ay + (e.clientY - drag.y) * drag.k));
+    gkDraw();
+  });
+  const end = () => { if (drag) { drag = null; gkSave(); } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
 }
 
 const $ = s => document.querySelector(s);
