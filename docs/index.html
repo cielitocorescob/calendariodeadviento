@@ -315,7 +315,7 @@ async function gkDraw(){
   const my = ++gkTok, {L, bg} = await gkLayers(); if (my !== gkTok) return;
   const ctx = c.getContext('2d');
   if (bg) ctx.drawImage(bg, 0, 420, 1080, 1080, 0, 0, 1080, 1080); else { ctx.fillStyle = GK_PLAIN; ctx.fillRect(0, 0, 1080, 1080); }
-  gkPaint(ctx, L, 100, 100, 880);           // mismo encuadre que la historia (y 420–1500)
+  gkPaint(ctx, L, 100, 100, 880);
 }
 function gkMsg(t){ const m = document.getElementById('gkmsg'); if (m) m.textContent = t; }
 function gkRefresh(){
@@ -355,28 +355,24 @@ function gkSurprise(){
   gk.sel = s; gk.adj = {}; gkMsg('¡Sorpresa! Cambia lo que quieras.'); gkSave(); gkDraw(); gkRefresh();
 }
 function gkFit(ctx, txt, font, size, max){ do { ctx.font = font.replace('#', size); if (ctx.measureText(txt).width <= max) break; size -= 2; } while (size > 12); }
-function gkPanel(ctx, x, y, w, h){
-  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 44) : ctx.rect(x, y, w, h);
-  ctx.fillStyle = 'rgba(252,249,244,.93)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#c9788f'; ctx.stroke(); ctx.restore();
-}
-async function gkStory(){
-  try { await Promise.all(['800 100px "Bricolage Grotesque"', '700 40px "Courier Prime"', '400 30px "Courier Prime"'].map(f => document.fonts.load(f))); } catch (e) {}
+async function gkStory(){                // diseño minimalista: un marco fino, textos centrados, mucho aire
+  try { await Promise.all(['500 90px "Bricolage Grotesque"', '400 36px "Courier Prime"', '700 36px "Courier Prime"'].map(f => document.fonts.load(f))); } catch (e) {}
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const ctx = c.getContext('2d');
   const {L, bg} = await gkLayers();
   if (bg) ctx.drawImage(bg, 0, 0, 1080, 1920); else { ctx.fillStyle = GK_PLAIN; ctx.fillRect(0, 0, 1080, 1920); }
-  gkPaint(ctx, L, 100, 520, 880);
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(62, 148, 956, 1612, 44) : ctx.rect(62, 148, 956, 1612);
+  ctx.fillStyle = gk.sel.fondo && gk.sel.fondo !== 'rosa' ? 'rgba(246,229,225,.86)' : 'rgba(246,229,225,0)'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#b4697e'; ctx.stroke(); ctx.restore();
+  gkPaint(ctx, L, 160, 572, 760);
   // textos dentro de márgenes seguros: 120 px a los lados, 250 px arriba y abajo
-  const W = '#7a2e44', M = 840; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  gkPanel(ctx, 96, 236, 888, 290);
-  ctx.fillStyle = W; gkFit(ctx, 'CALENDARIO DE ADVIENTO', '700 #px "Courier Prime", monospace', 32, M); ctx.fillText('CALENDARIO DE ADVIENTO', 540, 300);
-  gkFit(ctx, 'Mi galletita', '800 #px "Bricolage Grotesque", sans-serif', 112, M); ctx.fillText('Mi galletita', 540, 400);
-  ctx.fillText('navideña', 540, 496);
-  gkPanel(ctx, 96, 1352, 888, 330);
-  ctx.fillStyle = '#141113'; gkFit(ctx, 'Día 04 · Ponte creativa', '700 #px "Courier Prime", monospace', 42, M); ctx.fillText('Día 04 · Ponte creativa', 540, 1418);
-  ctx.fillStyle = W; gkFit(ctx, 'Crea la tuya', '800 #px "Bricolage Grotesque", sans-serif', 84, M); ctx.fillText('Crea la tuya', 540, 1508);
+  const W = '#7a2e44', M = 840; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = W;
+  gkFit(ctx, 'CALENDARIO DE ADVIENTO', '400 #px "Courier Prime", monospace', 30, M); ctx.fillText('CALENDARIO DE ADVIENTO', 540, 300);
+  gkFit(ctx, 'Mi galletita', '500 #px "Bricolage Grotesque", sans-serif', 90, M); ctx.fillText('Mi galletita', 540, 418); ctx.fillText('navideña', 540, 510);
+  gkFit(ctx, 'Día 04 · Ponte creativa', '400 #px "Courier Prime", monospace', 38, M); ctx.fillText('Día 04 · Ponte creativa', 540, 1430);
+  gkFit(ctx, 'Crea la tuya', '500 #px "Bricolage Grotesque", sans-serif', 56, M); ctx.fillText('Crea la tuya', 540, 1512);
   const u = CAL_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  ctx.fillStyle = '#141113'; gkFit(ctx, u, '400 #px "Courier Prime", monospace', 31, M); ctx.fillText(u, 540, 1574);
-  ctx.fillStyle = W; gkFit(ctx, '@' + IG_USER, '700 #px "Courier Prime", monospace', 42, M); ctx.fillText('@' + IG_USER, 540, 1640);
+  gkFit(ctx, u, '400 #px "Courier Prime", monospace', 26, M); ctx.fillText(u, 540, 1592);
+  gkFit(ctx, '@' + IG_USER, '700 #px "Courier Prime", monospace', 34, M); ctx.fillText('@' + IG_USER, 540, 1645);
   return c;
 }
 async function gkReady(btn){
