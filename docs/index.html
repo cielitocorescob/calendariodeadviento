@@ -130,7 +130,7 @@ footer a{color:var(--cream)}
 
 <script>
 {
-const YEAR = 2026, TZ = 'America/Lima';
+const YEAR = 2026, TZ = 'America/Lima', OPEN_HOUR = 10;   // cada puerta se abre a las 10 a. m. (hora de Lima)
 const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 // Windows in the facade (scrambled like a real calendar); 23 is the attic, 24 the door.
 const IMG_W = 1080, IMG_H = 1920;   // window boxes measured on Cielo's illustration
@@ -431,15 +431,15 @@ function initCookie(card){
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 function limaToday(){
-  const p = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const p = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
   const g = k => +p.find(x => x.type === k).value;
-  return {y:g('year'), m:g('month'), d:g('day')};
+  return {y:g('year'), m:g('month'), d:g('day'), h:g('hour') % 24};
 }
 function openDay(){            // highest day unlocked (0 = none yet)
   if (location.hash === '#vista-previa-cielo') return 24;
-  const t = limaToday();
-  if (t.y > YEAR || (t.y === YEAR && t.m === 12 && t.d >= 24)) return 24;
-  if (t.y === YEAR && t.m === 12) return t.d;
+  const t = limaToday(), d = t.h >= OPEN_HOUR ? t.d : t.d - 1;      // antes de las 10 a. m. sigue abierta solo la de ayer
+  if (t.y > YEAR || (t.y === YEAR && t.m === 12 && d >= 24)) return 24;
+  if (t.y === YEAR && t.m === 12) return Math.max(0, d);
   return 0;
 }
 let seen = [];
@@ -449,7 +449,7 @@ function winHTML(n){
   const od = openDay(); const st = n > od ? 'locked' : (n === od ? 'today' : (seen.includes(n) ? 'seen' : 'open'));
   const [x0,y0,x1,y1] = BOX[n];
   const pos = `left:${x0/IMG_W*100}%;top:${y0/IMG_H*100}%;width:${(x1-x0)/IMG_W*100}%;height:${(y1-y0)/IMG_H*100}%`;
-  const label = n > od ? `puerta ${n}, se abre el ${n} de diciembre` : `abrir puerta ${n}`;
+  const label = n > od ? `puerta ${n}, se abre el ${n} de diciembre a las 10 a. m.` : `abrir puerta ${n}`;
   const extra = st==='locked' ? `<span class="badge">${LOCK}</span>` : st==='seen' ? '<span class="badge">✓</span>' : st==='today' ? '<span class="hoy">¡hoy!</span>' : '';
   return `<button class="win ${st}" style="${pos}" data-n="${n}" aria-label="${label}"><span class="glass"></span>${extra}</button>`;
 }
@@ -458,13 +458,13 @@ function render(){
   $('#house').insertAdjacentHTML('beforeend', Object.keys(BOX).map(n => winHTML(+n)).join(''));
   const od = openDay(), t = limaToday();
   let msg;
-  if (od === 0) msg = 'empieza el 1 de diciembre';
-  else if (od >= 24 && !(t.m === 12 && t.d < 24)) msg = 'las 24 puertas están abiertas';
+  if (od === 0) msg = 'empieza el 1 de diciembre a las 10 a. m.';
+  else if (od >= 24) msg = 'las 24 puertas están abiertas';
   else {
     const now = new Date(), nowLima = new Date(now.toLocaleString('en-US',{timeZone:TZ}));
-    const mid = new Date(nowLima); mid.setHours(24,0,0,0);
-    const mins = Math.max(0, Math.round((mid - nowLima) / 60000));
-    msg = `hoy se abrió la puerta ${od} · la ${od+1} en ${Math.floor(mins/60)} h ${pad(mins%60)} min`;
+    const next = new Date(nowLima); next.setHours(OPEN_HOUR,0,0,0); if (next <= nowLima) next.setDate(next.getDate() + 1);
+    const mins = Math.max(0, Math.round((next - nowLima) / 60000));
+    msg = `${t.h >= OPEN_HOUR ? 'hoy se abrió' : 'abierta'} la puerta ${od} · la ${od+1} en ${Math.floor(mins/60)} h ${pad(mins%60)} min`;
   }
   $('#count').textContent = msg;
 }
@@ -472,7 +472,7 @@ function show(n){
   const od = openDay(), card = $('#card'), d = DAYS[n];
   if (n > od) {
     card.innerHTML = `<div class="top"><span class="tag">puerta ${n}</span><button class="close" aria-label="cerrar">×</button></div>
-      <div class="locked-msg"><div class="big">${n}</div><h2 id="ttl">todavía no se abre</h2><p>Esta puerta se abre el <b>${n} de diciembre</b>. Vuelve ese día por tu sorpresa.</p></div>`;
+      <div class="locked-msg"><div class="big">${n}</div><h2 id="ttl">todavía no se abre</h2><p>Esta puerta se abre el <b>${n} de diciembre a las 10 a. m.</b> (hora de Perú). Vuelve ese día por tu sorpresa.</p></div>`;
   } else {
     remember(n);
     card.innerHTML = `<div class="top"><span class="tag">puerta ${n} · ${d.t}</span><button class="close" aria-label="cerrar">×</button></div><h2 id="ttl">${d.h}</h2>${d.b}`;
