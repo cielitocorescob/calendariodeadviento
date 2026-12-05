@@ -106,6 +106,21 @@ footer a{color:var(--cream)}
 .gk-note{font-size:14px;text-align:center}
 .moc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}.card .moc img{margin:0;aspect-ratio:2/3;object-fit:cover}
 .sub{font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--wine);margin:22px 0 4px}
+.wr-strip{position:sticky;top:-24px;z-index:3;background:var(--paper);display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 10px;-webkit-overflow-scrolling:touch;box-shadow:0 10px 12px -12px #0003}
+.wr-strip canvas{flex:none;width:min(46%,30vh,240px);height:auto;aspect-ratio:4/5;border-radius:12px;scroll-snap-align:center;box-shadow:0 10px 24px -14px #0009}
+.wr-hint{font-size:13px;color:#6b5d55;text-align:center;margin:0 0 6px}
+.wr-form fieldset{border:0;border-top:1px solid #e5dccf;margin:0;padding:12px 0 8px}
+.wr-form legend{font:800 17px/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--wine);padding:0 0 4px}
+.wr-form label{display:block;font-size:13px;color:#6b5d55;margin:6px 0}
+.wr-form input:not([type=file]){display:block;width:100%;min-height:42px;margin-top:3px;padding:8px 12px;border:2px solid #e5dccf;border-radius:10px;background:#fff;color:var(--ink);font:400 16px "Courier Prime",monospace}
+.wr-form input:focus{outline:none;border-color:var(--pink)}
+.wr-row{display:grid;grid-template-columns:18px minmax(0,1fr) 92px;gap:6px;align-items:center;margin:6px 0}
+.wr-row span{font:800 16px "Bricolage Grotesque",sans-serif;color:var(--pink)}
+.wr-row input{margin-top:0!important}
+.wr-form small{display:block;font-size:12px;color:#6b5d55;margin-top:4px}
+.wr-out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card .wr-out img{margin:0;border-radius:8px}
+.wr h3{font:800 24px/1.1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--wine);margin:22px 0 4px;text-align:center}
 </style>
 </head><body>
 
@@ -144,7 +159,7 @@ const DAYS = {
  3:{t:'IA',h:'dale un toque navideño a tu versión digital 🎅🏻🎀',b:'<p>El regalito de hoy es un prompt para crear tus propios stickers navideños personalizados con inteligencia artificial.</p><p>Solo necesitas una foto tuya, copiar el prompt y dejar volar tu creatividad. Puedes cambiar los colores, probar diferentes expresiones y crear tu propia colección para decorar tus reels, historias, intros de Vlogmas o cualquier proyecto creativo.</p><p>¡Personalízalo a tu estilo y diviértete creando!</p><div class="ref"><figure><img src="dia03-foto.jpg" alt="Foto de referencia: mujer sonriente de cabello largo oscuro con polo a rayas"><figcaption>tu foto</figcaption></figure><figure><img class="st" src="dia03-sticker.png" alt="Resultado: la misma mujer como sticker navideño con gorro rojo de Navidad y cuello alto crema"><figcaption>tu sticker</figcaption></figure></div><p>Pruébalo en tu inteligencia artificial favorita (yo usé <b>ChatGPT</b>): sube tu foto, pega el prompt y listo.</p><button class="btn" data-copy="pr3">copiar prompt</button><div class="prompt" id="pr3">Utiliza mi fotografía adjunta como referencia principal para crear un retrato fotográfico navideño personalizado, estilo sticker digital, con una estética vintage, delicada y divertida.\n\nIdentidad y apariencia:\n• Mantén fielmente mis rasgos faciales, proporciones, tono de piel, color de ojos, cejas, labios y características distintivas.\n• Conserva mi color, largo, textura y estilo de cabello.\n• Respeta mi identidad visual sin idealizar, rejuvenecer ni modificar mi rostro.\n• Adapta el resultado a las características naturales de la persona de la fotografía.\n\nEstilismo navideño:\n• Añade un gorro de Navidad de terciopelo rojo con borde blanco afelpado y pompón.\n• Incorpora un cuello alto de tejido color crema, sencillo y sin adornos.\n• Integra el gorro de manera natural y realista, respetando las proporciones de mi cabeza.\n\nExpresión facial:\nUna sonrisa natural y sutil, mirando hacia la cámara.\n\nComposición y acabado:\n• Encuadre únicamente de cabeza y cuello, sin mostrar los hombros ni el torso.\n• Conserva la silueta natural del cabello.\n• Iluminación suave de estudio fotográfico.\n• Texturas realistas, detalles definidos y acabado profesional.\n• Estética de collage fotográfico navideño con un toque vintage.\n• Fondo completamente transparente, formato PNG.\n• Sin lazos, contornos blancos, textos, marcas de agua, manos ni elementos decorativos adicionales.\n• Formato cuadrado 1:1, en alta resolución, con suficiente margen para no recortar el gorro ni el cabello.\n\nEl resultado debe parecer una versión navideña de mi propia fotografía, no una persona diferente ni una ilustración de mi rostro. Prioriza la fidelidad facial por encima de cualquier tratamiento estético.</div><button class="btn" data-copy="pr3">copiar prompt</button><p class="note">De una creativa para otra, con mucho cariño. ♡</p>'},
  4:{t:'juego',h:'ponte creativa: viste tu galletita',b:'<p>Hoy toca un ratito para ti. Personaliza tu galletita, combina outfits y accesorios y diviértete creando a tu manera. Descarga tu historia, compártela y etiquétame. ¡Quiero conocer tu versión!</p><div class="gk"><div class="gk-stage"><canvas id="gkc" width="1080" height="1080" aria-label="tu galletita; en gorros, cuello, mano y decoración puedes arrastrar la pieza para moverla"></canvas><div class="gk-adj" id="gkadj" hidden><button data-nudge="l" aria-label="mover a la izquierda">←</button><button data-nudge="u" aria-label="mover arriba">↑</button><button data-nudge="d" aria-label="mover abajo">↓</button><button data-nudge="r" aria-label="mover a la derecha">→</button><button data-nudge="m" aria-label="más pequeño">−</button><button data-nudge="p" aria-label="más grande">+</button><button data-nudge="z" aria-label="volver a su lugar">↺</button><small>ajusta la pieza o arrástrala sobre la galletita</small></div></div><div class="gk-tabs" role="tablist" aria-label="categorías"></div><div class="gk-grid" id="gkgrid"></div><p class="gk-msg" id="gkmsg" aria-live="polite"></p><div class="brow"><button class="btn alt" id="gksurp">✨ sorpréndeme</button><button class="btn alt" id="gkreset">reiniciar</button><button class="btn" id="gkready">¡Mi galletita está lista!</button></div><div class="gk-out" id="gkout" hidden></div></div>',init:initCookie},
  5:{t:'imprimible',h:'una navidad entre páginas',b:'<p>Cuatro diseños de separadores para acompañar tus lecturas, decorar tus libros o sorprender a alguien con un detalle hecho por ti.</p><img src="dia05-separadores.jpg" alt="Los cuatro separadores navideños con cintas: lazos y bastones en crema, lazos y bastones en verde, Santa vintage sobre rombos, y Feliz Navidad con telón rojo y árbol"><div class="moc"><img src="dia05-mockup-1.jpg" alt="Separador crema con lazos y bastones rosas y cinta roja sobre un libro"><img src="dia05-mockup-2.jpg" alt="Separador verde con lazos y bastones rosas y borla roja"><img src="dia05-mockup-3.jpg" alt="Separador de rombos verdes y rojos con Santa guiñando un ojo"><img src="dia05-mockup-4.jpg" alt="Separador rojo Feliz Navidad con telón y árbol, con cinta roja"></div><a class="btn" href="dia05-separadores-navidenos.pdf" download="separadores-navidenos-cielo.pdf" target="_blank">descargar separadores (PDF)</a><p class="note">Formato de impresión: A4 · 21 × 29,7 cm · 2 hojas / 4 diseños.</p><h3 class="sub">cómo armarlos</h3><ol><li><b>Imprime.</b> Selecciona A4 vertical, calidad alta y escala 100 %. Usa cartulina mate de 200 a 250 g/m² si tu impresora lo admite.</li><li><b>Dale color al reverso.</b> Pega en el reverso una hoja de color, papel decorativo o cartulina fina que combine con el diseño. Así se verá bonito por ambos lados. Alisa y deja secar antes de recortar.</li><li><b>Recorta y protege.</b> Recorta por el borde. Si deseas mayor resistencia, lamina en mate o brillante por ambas caras. Si usas funda, deja 2–3 mm de sello alrededor.</li><li><b>Personaliza y regala.</b> Haz una perforación pequeña arriba, sin romper el sello del laminado, y añade una cinta, cordón o lacito. ¡Listo para tu libro favorito!</li></ol><p class="note">Medida referencial: 6,5 × 20,1 cm. Al 100 %, los diseños miden aproximadamente 6,9–7,1 × 21,3 cm. Para la medida exacta, ajusta cada diseño antes de imprimir y verifica con una regla.</p><a class="btn alt" href="dia05-guia-separadores.pdf" target="_blank">ver la guía en PDF</a><p style="font:italic 17px/1.4 Georgia,serif;color:var(--wine);margin-top:20px">Un pequeño detalle para grandes historias.</p>'},
- 6:{t:'descargable',h:'etiquetas para regalos',b:'<p>12 etiquetas listas para imprimir en A4, recortar y escribir.</p><img src="dia06-etiquetas-para-regalos.png" alt="Hoja A4 con 12 etiquetas navideñas en crema, rosa, vino y negro"><a class="btn" href="dia06-etiquetas-para-regalos.png" target="_blank">abrir para imprimir</a>'},
+ 6:{t:'plantilla',h:'tu wrapped 2026, versión creativa',b:'<p>Lo bueno, lo caótico y los «último cambio rapidito» de tu año. Cambia los datos por los tuyos, mira cómo queda al instante y descarga tus 9 slides listas para subir como carrusel.</p><div class="wr"><p class="wr-hint">desliza para ver tus 9 slides →</p><div class="wr-strip" id="wrstrip"></div><div class="wr-form" id="wrform"></div><p class="gk-msg" id="wrmsg" aria-live="polite"></p><div class="brow"><button class="btn" id="wrgo">descargar mi wrapped</button><button class="btn alt" id="wrreset">volver al ejemplo</button></div><div id="wrout" hidden></div></div>',init:initWrapped},
  7:{t:'personal',h:'mi diciembre de diseñadora y mamá',b:'<p>Hoy te cuento en mis historias cómo es un día de diciembre entre diseños, mi peque y mucho café, y lo que más aprendí este año.</p><a class="btn alt" href="https://www.instagram.com/corescob/">ver historias</a>'},
  8:{t:'tip',h:'3 paletas navideñas sin rojo y verde',b:'<div class="sw"><div style="background:#f3c6d3">rosa</div><div style="background:#c9a25c">dorado</div><div style="background:#fcf9f4;border:1px solid #ddd">crema</div><div style="background:#1f2a44;color:#fff">azul noche</div><div style="background:#f3eee6;border:1px solid #ddd">crema</div><div style="background:#b9a37a">arena</div><div style="background:#9bb59a">salvia</div><div style="background:#c46a4a;color:#fff">terracota</div><div style="background:#f6efe4;border:1px solid #ddd">hueso</div></div><p>Cada fila es una paleta. Úsalas en tus posts de diciembre.</p>'},
  9:{t:'recomendación',h:'3 tipografías gratis para fiestas',b:'<ul><li><b>Fraunces</b>: elegante para títulos.</li><li><b>Playfair Display</b>: clásica para invitaciones.</li><li><b>Caveat</b>: manuscrita para notas.</li></ul><p>Las tres están en Google Fonts y en Canva.</p>'},
@@ -426,6 +441,144 @@ function initCookie(card){
   });
   const end = () => { if (drag) { drag = null; gkSave(); } };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+
+// ---------- puerta 6: tu wrapped 2026 versión creativa (mismo diseño que el carrusel de Cielo) ----------
+const WR_DIR = 'dia06/', WR_W = 1080, WR_H = 1350;
+const WR_DEF = () => ({rol:'diseñadora', horas:'+2.500', horasTxt:'horas diseñando', tipos:'312',
+  frases:[['"¿Me lo haces rapidito?"','187'],['"Algo sencillo, nomás"','152'],['"Me encanta, pero…"','139'],['"¿Puedes agrandar el logo?"','121']],
+  archivo:'final_final_AHORASI_v12.ai', versiones:'12', rondas:'47',
+  planes:[['Actualizar mi portafolio','52'],['Organizar mis archivos','41'],['Descansar el fin de semana','33'],['Hacer contenido para mí','¡logrado!']],
+  mockup:'9.480'});
+const wr = {d:WR_DEF(), photo:null, imgs:{}, t:0};
+try { const s = JSON.parse(localStorage.getItem('adviento-wrapped') || 'null'); if (s) Object.assign(wr.d, s); } catch (e) {}
+function wrSave(){ try { localStorage.setItem('adviento-wrapped', JSON.stringify(wr.d)); } catch (e) {} }
+function wrImg(src){ return wr.imgs[src] || (wr.imgs[src] = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; })); }
+const WR_C = {ink:'#141113', cream:'#f3eee6', pink:'#f08fb2', wine:'#7a2e44', blush:'#f7c4d6', grey:'#beb4b0'};
+const B8 = n => `800 ${n}px "Bricolage Grotesque", sans-serif`, C4 = n => `400 ${n}px "Courier Prime", monospace`, HD = n => `400 ${n}px "Nothing You Could Do", cursive`;
+function wrT(x, y, txt, font, col, max = 880, align = 'center'){
+  let m = font.match(/(\d+)px/), n = +m[1];
+  x.font = font; while (n > 14 && x.measureText(txt).width > max) { n -= 2; x.font = font.replace(/\d+px/, n + 'px'); }
+  x.fillStyle = col; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(txt, align === 'center' ? 540 : y[0], align === 'center' ? y : y[1]);
+}
+function wrSplit(x, txt, font, max){            // nombre de archivo en 2 líneas, cortando de preferencia en "_"
+  x.font = font; if (x.measureText(txt).width <= max) return [txt];
+  let best = Math.floor(txt.length / 2);
+  for (let i = best; i > 3; i--) if (txt[i - 1] === '_' || txt[i - 1] === '-' || txt[i - 1] === ' ') { best = i; break; }
+  return [txt.slice(0, best).trim(), txt.slice(best).trim()];
+}
+function wrSticker(x, im, cx, cy, w, rot){
+  if (!im) return; const h = im.height * w / im.width;
+  x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 24; x.shadowOffsetY = 12;
+  x.drawImage(im, -w / 2, -h / 2, w, h); x.restore();
+}
+function wrList(x, title, items, unit){
+  wrT(x, 250, title, B8(58), WR_C.cream);
+  items.forEach(([t, n], i) => {
+    const y = 420 + i * 175;
+    x.font = B8(80); x.fillStyle = WR_C.pink; x.textAlign = 'left'; x.fillText(String(i + 1), 150, y + 40);
+    wrT(x, [245, y + 4], t || ' ', B8(50), WR_C.cream, 720, 'left');
+    const num = /^[\d.,+\s]+$/.test(n || '');
+    wrT(x, [245, y + 52], n ? (num ? `${n} ${unit}` : n) : ' ', C4(32), num ? WR_C.grey : WR_C.pink, 720, 'left');
+  });
+}
+const WR_SLIDES = [
+  ['bands', (x, d, a) => { wrSticker(x, a.star, 880, 430, 150, 14); wrT(x, 560, 'mi wrapped 2026', B8(118), WR_C.cream); wrT(x, 700, 'versión ' + (d.rol || 'creativa'), HD(104), WR_C.pink); wrT(x, 820, 'lo bueno, lo caótico y los "último cambio"', C4(34), WR_C.grey); }],
+  ['pill', (x, d) => { wrT(x, 520, 'Este año pasé', B8(62), WR_C.cream); wrT(x, 760, d.horas || ' ', B8(250), WR_C.pink, 900); wrT(x, 860, d.horasTxt || ' ', B8(62), WR_C.cream); }],
+  ['bands', (x, d) => { wrT(x, 520, 'Descargué', B8(62), WR_C.cream); wrT(x, 760, d.tipos || ' ', B8(250), WR_C.cream, 900); wrT(x, 860, 'tipografías', B8(62), WR_C.cream); }],
+  ['corner', (x, d) => wrList(x, 'Mis frases más escuchadas', d.frases, 'reproducciones')],
+  ['pill', (x, d) => { const L = wrSplit(x, d.archivo || ' ', B8(120), 880); L.forEach((l, i) => wrT(x, (L.length > 1 ? 560 : 620) + i * 130, l, B8(120), WR_C.pink)); wrT(x, 820, `Logré crear ${d.versiones || '?'} versiones finales`, B8(52), WR_C.cream); wrT(x, 885, 'del mismo archivo', B8(52), WR_C.cream); }],
+  ['corner', (x, d) => { wrT(x, 520, 'Sobreviví a', B8(62), WR_C.cream); wrT(x, 760, d.rondas || ' ', B8(300), WR_C.cream, 900); wrT(x, 860, 'rondas de cambios', B8(62), WR_C.cream); }],
+  ['corner', (x, d) => wrList(x, 'Mis planes más postergados', d.planes, 'intentos')],
+  ['bands', (x, d) => { wrT(x, 520, 'Pasé', B8(62), WR_C.cream); wrT(x, 760, d.mockup || ' ', B8(250), WR_C.blush, 900); wrT(x, 860, 'minutos buscando', B8(62), WR_C.cream); wrT(x, 930, 'el mockup perfecto', B8(62), WR_C.cream); }],
+  ['pill', (x, d, a) => {
+    if (a.photo) {
+      x.save(); x.translate(540, 380); x.rotate(-3 * Math.PI / 180); x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 26; x.shadowOffsetY = 14;
+      x.fillStyle = WR_C.cream; x.fillRect(-200, -295, 400, 590); x.shadowColor = 'transparent';
+      const p = a.photo, s = Math.max(360 / p.width, 480 / p.height), w = p.width * s, h = p.height * s;
+      x.beginPath(); x.rect(-180, -275, 360, 480); x.clip(); x.drawImage(p, -180 + (360 - w) / 2, -275 + (480 - h) / 2, w, h); x.restore();
+    } else wrSticker(x, a.star, 540, 420, 300, -6);
+    wrT(x, 800, 'Gracias por este', B8(84), WR_C.cream); wrT(x, 890, 'año creativo', B8(84), WR_C.cream);
+    wrT(x, 1000, '¿cuál te pasó a ti?', HD(80), WR_C.pink); wrT(x, 1070, 'cuéntamelo en comentarios', C4(36), WR_C.grey);
+    wrT(x, 1268, 'plantilla de @' + IG_USER, C4(24), WR_C.grey);
+  }]];
+async function wrAssets(){
+  try { await Promise.all([B8(60), C4(30), HD(60)].map(f => document.fonts.load(f))); } catch (e) {}
+  const [bands, pill, corner, star] = await Promise.all(['fondo-bands.jpg', 'fondo-pill.jpg', 'fondo-corner.jpg', 'estrella.png'].map(f => wrImg(WR_DIR + f)));
+  return {bg:{bands, pill, corner}, star, photo:wr.photo};
+}
+function wrPaint(x, i, a, k){
+  const [bg, fn] = WR_SLIDES[i]; x.setTransform(k, 0, 0, k, 0, 0);
+  if (a.bg[bg]) x.drawImage(a.bg[bg], 0, 0, WR_W, WR_H); else { x.fillStyle = WR_C.ink; x.fillRect(0, 0, WR_W, WR_H); }
+  fn(x, wr.d, a);
+}
+async function wrDraw(){
+  const my = ++wr.t, a = await wrAssets(); if (my !== wr.t) return;
+  document.querySelectorAll('#wrstrip canvas').forEach((c, i) => wrPaint(c.getContext('2d'), i, a, c.width / WR_W));
+}
+let wrTimer = 0; const wrSoon = () => { clearTimeout(wrTimer); wrTimer = setTimeout(wrDraw, 180); };
+function wrMsg(t){ const m = document.getElementById('wrmsg'); if (m) m.textContent = t; }
+function wrForm(){
+  const d = wr.d, esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const f = (k, label, ph = '') => `<label>${label}<input data-k="${k}" value="${esc(d[k])}" placeholder="${esc(ph)}" maxlength="40"></label>`;
+  const list = (k, label, unit) => `<fieldset><legend>${label}</legend>${d[k].map(([t, n], i) => `<div class="wr-row"><span>${i + 1}</span><input data-l="${k}" data-i="${i}" data-j="0" value="${esc(t)}" maxlength="34" aria-label="${label} ${i + 1}"><input data-l="${k}" data-i="${i}" data-j="1" value="${esc(n)}" maxlength="18" aria-label="${unit} ${i + 1}"></div>`).join('')}<small>a la derecha va el número (${unit}) o una nota corta</small></fieldset>`;
+  return `<fieldset><legend>1 · portada</legend>${f('rol', 'versión…', 'diseñadora, creativa, freelance…')}</fieldset>
+    <fieldset><legend>2 · horas</legend>${f('horas', 'horas del año', '+2.500')}${f('horasTxt', 'texto', 'horas diseñando')}</fieldset>
+    <fieldset><legend>3 · tipografías</legend>${f('tipos', '¿cuántas descargaste?', '312')}</fieldset>
+    ${list('frases', '4 · frases más escuchadas', 'reproducciones')}
+    <fieldset><legend>5 · versiones finales</legend>${f('archivo', 'nombre del archivo', 'final_final_v12.ai')}${f('versiones', '¿cuántas versiones finales?', '12')}</fieldset>
+    <fieldset><legend>6 · rondas de cambios</legend>${f('rondas', '¿a cuántas sobreviviste?', '47')}</fieldset>
+    ${list('planes', '7 · planes más postergados', 'intentos')}
+    <fieldset><legend>8 · mockups</legend>${f('mockup', 'minutos buscando el mockup perfecto', '9.480')}</fieldset>
+    <fieldset><legend>9 · cierre</legend><button class="btn alt" id="wrph" type="button">📷 poner mi foto</button><small id="wrphn">${wr.photo ? 'foto lista ✓' : 'opcional: si no pones foto, va la estrellita'}</small><input type="file" id="wrfile" accept="image/*" hidden></fieldset>`;
+}
+async function wrExport(btn){
+  btn.disabled = true; wrMsg('Preparando tus 9 slides…');
+  const a = await wrAssets(), files = [];
+  for (let i = 0; i < WR_SLIDES.length; i++) {
+    const c = document.createElement('canvas'); c.width = WR_W; c.height = WR_H; wrPaint(c.getContext('2d'), i, a, 1);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', .92));
+    if (b) files.push(new File([b], `mi-wrapped-2026-${i + 1}.jpg`, {type:'image/jpeg'}));
+  }
+  btn.disabled = false;
+  if (files.length < WR_SLIDES.length) { wrMsg('No se pudieron crear las imágenes. Inténtalo de nuevo.'); return; }
+  (wr.urls || []).forEach(u => URL.revokeObjectURL(u)); wr.urls = files.map(f => URL.createObjectURL(f)); wr.files = files;
+  const canShare = !!(navigator.canShare && navigator.canShare({files}));
+  const out = document.getElementById('wrout'); out.hidden = false;
+  out.innerHTML = `<h3>¡tu wrapped está listo!</h3>
+    <div class="brow">${canShare ? '<button class="btn" id="wrshare">guardar o compartir las 9</button>' : '<button class="btn" id="wrdl">descargar las 9</button>'}</div>
+    <div class="wr-out">${wr.urls.map((u, i) => `<img src="${u}" alt="slide ${i + 1} de tu wrapped">`).join('')}</div>
+    <p class="gk-note">Súbelas en orden como carrusel y etiquétame <b>@${IG_USER}</b>, ¡quiero ver el tuyo! ${canShare ? 'En iPhone elige «Guardar imágenes» para tenerlas en tu galería.' : 'Si no se descargan, toca cada imagen y mantenla presionada para guardarla.'} Si estás dentro de Instagram y no funciona, abre el link en Safari o Chrome.</p>`;
+  wrMsg(''); out.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function initWrapped(card){
+  const strip = card.querySelector('#wrstrip');
+  strip.innerHTML = WR_SLIDES.map((_, i) => `<canvas width="540" height="675" aria-label="slide ${i + 1}"></canvas>`).join('');
+  card.querySelector('#wrform').innerHTML = wrForm(); wrDraw();
+  const file = card.querySelector('#wrfile');
+  card.querySelector('#wrform').addEventListener('focusin', e => {      // muestra la slide que se está editando
+    const fs = e.target.closest('fieldset'); if (!fs) return;
+    const i = [...card.querySelectorAll('#wrform fieldset')].indexOf(fs), c = strip.children[i];
+    if (c) strip.scrollTo({left: c.offsetLeft - (strip.clientWidth - c.clientWidth) / 2, behavior:'smooth'});
+  });
+  card.querySelector('.wr').addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.k) wr.d[t.dataset.k] = t.value;
+    else if (t.dataset.l) wr.d[t.dataset.l][+t.dataset.i][+t.dataset.j] = t.value; else return;
+    wrSave(); wrSoon();
+  });
+  card.querySelector('.wr').addEventListener('click', e => {
+    if (e.target.closest('#wrph')) return file.click();
+    if (e.target.closest('#wrreset')) { wr.d = WR_DEF(); wr.photo = null; wrSave(); card.querySelector('#wrform').innerHTML = wrForm(); wrDraw(); wrMsg('Volvimos al ejemplo.'); return; }
+    if (e.target.closest('#wrgo')) return wrExport(e.target.closest('#wrgo'));
+    if (e.target.closest('#wrshare')) { navigator.share({files:wr.files, title:'Mi wrapped 2026'}).catch(err => { if (err && err.name !== 'AbortError') wrMsg('No se pudo compartir. Mantén presionada cada imagen para guardarla.'); }); return; }
+    if (e.target.closest('#wrdl')) { wr.urls.forEach((u, i) => setTimeout(() => { const a = document.createElement('a'); a.href = u; a.download = `mi-wrapped-2026-${i + 1}.jpg`; document.body.appendChild(a); a.click(); a.remove(); }, i * 350)); }
+  });
+  file.addEventListener('change', async () => {
+    const f = file.files[0]; file.value = ''; if (!f) return;
+    wr.photo = await loadFile(f); const n = card.querySelector('#wrphn'); if (n) n.textContent = wr.photo ? 'foto lista ✓' : 'no se pudo leer la foto';
+    wrDraw(); strip.scrollTo({left: strip.scrollWidth, behavior:'smooth'});
+  });
 }
 
 const $ = s => document.querySelector(s);
